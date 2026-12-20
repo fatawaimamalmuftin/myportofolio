@@ -8,6 +8,7 @@ const projects = [
   {
     number: "01",
     title: "PodLab",
+    filterCategory: "full-stack",
     category: "Full-stack SaaS proof of concept",
     status: "Hosted proof of concept",
     description:
@@ -29,6 +30,7 @@ const projects = [
   {
     number: "02",
     title: "EventHub",
+    filterCategory: "full-stack",
     category: "Community and event platform",
     status: "Frontend preview",
     description:
@@ -52,6 +54,7 @@ const projects = [
   {
     number: "03",
     title: "E-Wallet",
+    filterCategory: "full-stack",
     category: "Koda Academy team project",
     status: "Bootcamp project",
     description:
@@ -73,6 +76,7 @@ const projects = [
   {
     number: "04",
     title: "ShortLink API",
+    filterCategory: "backend",
     category: "Go backend API project",
     status: "GitHub repository",
     description:
@@ -93,6 +97,7 @@ const projects = [
   {
     number: "05",
     title: "AI News Summarizer",
+    filterCategory: "ai",
     category: "AI-assisted web application",
     status: "Personal project",
     description:
@@ -113,6 +118,7 @@ const projects = [
   {
     number: "06",
     title: "MovieCatalog",
+    filterCategory: "frontend",
     category: "Movie discovery interface",
     status: "Archived project",
     description:
@@ -132,6 +138,7 @@ const projects = [
   {
     number: "07",
     title: "LKSA Information System",
+    filterCategory: "academic",
     category: "Academic thesis project",
     status: "Academic project",
     description:
@@ -147,6 +154,15 @@ const projects = [
     note: "Final academic project (2024). A public repository link is not currently available.",
     links: [],
   },
+];
+
+const projectFilters = [
+  { label: "All projects", value: "all" },
+  { label: "Full Stack", value: "full-stack" },
+  { label: "Backend", value: "backend" },
+  { label: "AI", value: "ai" },
+  { label: "Frontend", value: "frontend" },
+  { label: "Academic", value: "academic" },
 ];
 
 const skillGroups = [
@@ -254,7 +270,7 @@ function ExternalLinks({ links }) {
 
 function ProjectCard({ project }) {
   return (
-    <article className="project-card">
+    <article className="project-card" data-reveal>
       <div className="project-media">
         {project.image ? (
           <img
@@ -302,6 +318,9 @@ function SectionHeading({ number, eyebrow, title, description }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState("all");
+  const [projectSearch, setProjectSearch] = useState("");
+  const [emailCopied, setEmailCopied] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
       return window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
@@ -319,6 +338,74 @@ function App() {
       // The selected theme still works when browser storage is unavailable.
     }
   }, [theme]);
+
+  useEffect(() => {
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    revealItems.forEach((item) => item.classList.add("reveal-ready"));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!emailCopied) return undefined;
+    const timeoutId = window.setTimeout(() => setEmailCopied(false), 2200);
+    return () => window.clearTimeout(timeoutId);
+  }, [emailCopied]);
+
+  const filteredProjects = projects.filter((project) => {
+    const matchesFilter = projectFilter === "all" || project.filterCategory === projectFilter;
+    const searchText = [project.title, project.category, project.description, ...project.technologies]
+      .join(" ")
+      .toLowerCase();
+    return matchesFilter && searchText.includes(projectSearch.trim().toLowerCase());
+  });
+
+  const handleCopyEmail = async () => {
+    const email = "fatawaimamalmuftin17@gmail.com";
+
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(email);
+      setEmailCopied(true);
+      return;
+    } catch {
+      // Fall back for browsers that block clipboard access.
+    }
+
+    const emailInput = document.createElement("textarea");
+    emailInput.value = email;
+    emailInput.setAttribute("readonly", "");
+    emailInput.style.position = "fixed";
+    emailInput.style.opacity = "0";
+    document.body.appendChild(emailInput);
+    emailInput.select();
+
+    const copied = document.execCommand("copy");
+    emailInput.remove();
+
+    if (copied) {
+      setEmailCopied(true);
+    } else {
+      window.location.href = `mailto:${email}`;
+    }
+  };
 
   return (
     <div className="site-shell" data-theme={theme} id="top">
@@ -417,7 +504,7 @@ function App() {
             description="A developer who enjoys understanding how things work behind the interface."
           />
           <div className="about-grid">
-            <div className="about-panel panel">
+            <div className="about-panel panel" data-reveal>
               <p className="lead-copy">
                 I'm an Information Systems graduate who enjoys turning ideas into
                 useful web applications. My strongest interest is backend development:
@@ -433,7 +520,7 @@ function App() {
                 and Python to keep expanding the tools I can use.
               </p>
             </div>
-            <aside className="approach-panel panel">
+            <aside className="approach-panel panel" data-reveal>
               <span className="panel-kicker">HOW I APPROACH WORK</span>
               <div className="approach-item"><span>01</span><div><strong>Understand the problem</strong><p>Clarify the user flow and expected behavior before building.</p></div></div>
               <div className="approach-item"><span>02</span><div><strong>Build reliable foundations</strong><p>Pay attention to API contracts, data, validation, and access control.</p></div></div>
@@ -452,7 +539,7 @@ function App() {
             />
             <div className="skill-grid">
               {skillGroups.map((group, index) => (
-                <article className="skill-card panel" key={group.title}>
+                <article className="skill-card panel" data-reveal key={group.title}>
                   <div className="skill-card-number">0{index + 1}</div>
                   <h3>{group.title}</h3>
                   <p>{group.description}</p>
@@ -460,7 +547,7 @@ function App() {
                 </article>
               ))}
             </div>
-            <div className="learning-panel panel">
+            <div className="learning-panel panel" data-reveal>
               <div>
                 <span className="panel-kicker">SELF-DIRECTED LEARNING</span>
                 <h3>Currently expanding my toolkit.</h3>
@@ -483,9 +570,56 @@ function App() {
             number="03"
             eyebrow="Selected work"
             title="Projects I've worked on."
-            description="A selection of learning, academic, and full-stack projects that demonstrate how I approach application development."
+            description="Explore projects by area or search for a technology to see where I've applied it."
           />
-          <div className="project-grid">{projects.map((project) => <ProjectCard project={project} key={project.title} />)}</div>
+          <div className="project-tools" aria-label="Project filters and search">
+            <div className="project-filter-list" role="group" aria-label="Filter projects by category">
+              {projectFilters.map((filter) => {
+                const count = filter.value === "all"
+                  ? projects.length
+                  : projects.filter((project) => project.filterCategory === filter.value).length;
+                return (
+                  <button
+                    className={"filter-chip" + (projectFilter === filter.value ? " is-active" : "")}
+                    type="button"
+                    key={filter.value}
+                    aria-pressed={projectFilter === filter.value}
+                    onClick={() => setProjectFilter(filter.value)}
+                  >
+                    {filter.label}<span>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="project-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+              <input
+                type="search"
+                value={projectSearch}
+                onChange={(event) => setProjectSearch(event.target.value)}
+                placeholder="Search projects or tech..."
+                aria-label="Search projects by name, description, or technology"
+              />
+              {projectSearch ? (
+                <button type="button" className="clear-search" onClick={() => setProjectSearch("")} aria-label="Clear project search">×</button>
+              ) : null}
+            </div>
+          </div>
+          <div className="project-results" aria-live="polite">
+            Showing <strong>{filteredProjects.length}</strong> of {projects.length} projects
+          </div>
+          {filteredProjects.length > 0 ? (
+            <div className="project-grid">
+              {filteredProjects.map((project) => <ProjectCard project={project} key={project.title} />)}
+            </div>
+          ) : (
+            <div className="project-empty panel">
+              <span className="empty-mark" aria-hidden="true">⌕</span>
+              <h3>No matching projects</h3>
+              <p>Try another keyword or clear the selected filters.</p>
+              <button className="button button-secondary" type="button" onClick={() => { setProjectFilter("all"); setProjectSearch(""); }}>Show all projects</button>
+            </div>
+          )}
         </section>
 
         <section className="section section-muted" id="journey">
@@ -497,7 +631,7 @@ function App() {
               description="The learning experiences that shaped my development foundation."
             />
             <div className="journey-grid">
-              <div className="timeline-panel panel">
+              <div className="timeline-panel panel" data-reveal>
                 <div className="timeline-entry">
                   <span className="timeline-date">10 May – 2 November</span>
                   <div>
@@ -521,7 +655,7 @@ function App() {
                   </div>
                 </div>
               </div>
-              <aside className="credentials-panel panel">
+              <aside className="credentials-panel panel" data-reveal>
                 <span className="panel-kicker">HOW I WORK</span>
                 <div className="credential-item"><span className="credential-mark">PS</span><div><strong>Problem solving</strong><p>Break requirements into smaller steps and investigate issues systematically.</p></div></div>
                 <div className="credential-item"><span className="credential-mark">AD</span><div><strong>Adaptability</strong><p>Learn and apply new tools as project needs evolve.</p></div></div>
@@ -533,7 +667,7 @@ function App() {
 
         <section className="section contact-section" id="contact">
           <div className="container">
-            <div className="contact-panel">
+            <div className="contact-panel" data-reveal>
               <div className="contact-orb" />
               <span className="panel-kicker">05 / CONTACT</span>
               <h2>Let's build something <span>meaningful.</span></h2>
@@ -543,6 +677,9 @@ function App() {
               </p>
               <div className="contact-actions">
                 <a className="button button-primary" href="mailto:fatawaimamalmuftin17@gmail.com?subject=Hello%20Fatawa">Email me <span aria-hidden="true">↗</span></a>
+                <button className="button button-secondary copy-email-button" type="button" onClick={handleCopyEmail}>
+                  {emailCopied ? "Email copied! ✓" : "Copy email address"}
+                </button>
                 <a className="button button-secondary" href="https://github.com/fatawaimamalmuftin" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 <a className="button button-secondary" href="https://www.linkedin.com/in/fatawaimamalmuftin/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
