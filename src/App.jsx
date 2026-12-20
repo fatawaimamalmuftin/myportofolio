@@ -7,7 +7,10 @@ import ProjectCaseStudy from "./components/ProjectCaseStudy";
 import RecruiterOverview from "./components/RecruiterOverview";
 import SkillMap from "./components/SkillMap";
 import EngineeringJournal from "./components/EngineeringJournal";
+import CodeSpotlight from "./components/CodeSpotlight";
+import ProjectWalkthrough from "./components/ProjectWalkthrough";
 import { caseStudyCopy, engineeringJournalCopy, recruiterModeCopy, skillMapCopy } from "./experienceData";
+import { codeSpotlightCopy, projectWalkthroughCopy } from "./labData";
 import PrintResume from "./components/PrintResume";
 import usePortfolioMotion from "./hooks/usePortfolioMotion";
 import {
@@ -22,7 +25,7 @@ import { translations } from "./translations";
 
 const LANGUAGE_STORAGE_KEY = "portfolio-language";
 const PROJECT_QUERY_PARAM = "project";
-const SECTION_IDS = ["about", "skills", "projects", "journal", "journey", "contact"];
+const SECTION_IDS = ["about", "skills", "projects", "lab", "journal", "journey", "contact"];
 
 function findProjectByKey(key) {
   if (!key) return null;
@@ -601,6 +604,7 @@ function App() {
     { id: "about", ...t.command.actions.about, onSelect: () => goToSection("about") },
     { id: "skills", ...t.command.actions.skills, onSelect: () => goToSection("skills") },
     { id: "projects", ...t.command.actions.projects, onSelect: () => goToSection("projects") },
+    { id: "lab", ...t.command.actions.lab, onSelect: () => goToSection("lab") },
     { id: "journal", ...t.command.actions.journal, onSelect: () => goToSection("journal") },
     { id: "journey", ...t.command.actions.journey, onSelect: () => goToSection("journey") },
     { id: "contact", ...t.command.actions.contact, onSelect: () => goToSection("contact") },
@@ -616,6 +620,7 @@ function App() {
     about: t.nav.about,
     skills: t.nav.skills,
     projects: t.nav.projects,
+    lab: t.nav.lab,
     journal: t.nav.journal,
     journey: t.nav.journey,
     contact: t.nav.contact,
@@ -1002,6 +1007,30 @@ function App() {
           )}
         </section>
 
+        <section className="section section-muted developer-lab-section" id="lab">
+          <div className="container">
+            <SectionHeading
+              number="04"
+              eyebrow={t.lab.eyebrow}
+              title={t.lab.title}
+              description={t.lab.description}
+            />
+            <div className="developer-lab-stack">
+              <CodeSpotlight
+                copy={codeSpotlightCopy[language]}
+                projects={projects}
+                onOpenProject={openQuickView}
+              />
+              <ProjectWalkthrough
+                copy={projectWalkthroughCopy[language]}
+                projects={projects}
+                getProjectCopy={(project) => getProjectCopy(t, project)}
+                onOpenCaseStudy={setCaseStudyProject}
+              />
+            </div>
+          </div>
+        </section>
+
         <EngineeringJournal
           copy={engineeringJournalCopy[language]}
           projects={projects}
@@ -1011,7 +1040,7 @@ function App() {
         <section className="section section-muted" id="journey">
           <div className="container">
             <SectionHeading
-              number="05"
+              number="06"
               eyebrow={t.journey.eyebrow}
               title={t.journey.title}
               description={t.journey.description}

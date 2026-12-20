@@ -14,6 +14,7 @@ const en = {
     about: "About",
     skills: "Skills",
     projects: "Projects",
+    lab: "Developer lab",
     journal: "Engineering journal",
     journey: "Journey",
     contact: "Contact",
@@ -39,6 +40,7 @@ const en = {
       about: { label: "About", description: "Background, approach, and learning" },
       skills: { label: "Skills", description: "Tools, stack, and learning areas" },
       projects: { label: "Projects", description: "Browse selected project work" },
+      lab: { label: "Developer lab", description: "Explore source excerpts and guided project tours" },
       journal: { label: "Engineering journal", description: "Technical notes and implementation themes" },
       journey: { label: "Journey", description: "Training and education timeline" },
       contact: { label: "Contact", description: "Email, GitHub, and LinkedIn" },
@@ -300,6 +302,11 @@ const en = {
     linkCopied: "Project link copied! ✓",
     linkCopyFailed: "Couldn't copy the link. Try again or copy it from your browser's address bar.",
   },
+  lab: {
+    eyebrow: "Developer lab",
+    title: "See how the work comes together.",
+    description: "Explore real source excerpts and guided tours of three selected projects.",
+  },
   journey: {
     eyebrow: "Learning journey",
     title: "Training & education.",
@@ -325,7 +332,7 @@ const en = {
     ],
   },
   contact: {
-    kicker: "06 / Contact",
+    kicker: "07 / Contact",
     titleLead: "Let's build something",
     titleAccent: "meaningful.",
     description:
@@ -384,6 +391,7 @@ const id = {
     about: "Tentang",
     skills: "Keahlian",
     projects: "Proyek",
+    lab: "Lab developer",
     journal: "Catatan engineering",
     journey: "Perjalanan",
     contact: "Kontak",
@@ -409,6 +417,7 @@ const id = {
       about: { label: "Tentang", description: "Latar belakang, pendekatan, dan pembelajaran" },
       skills: { label: "Keahlian", description: "Perangkat, stack, dan area pembelajaran" },
       projects: { label: "Proyek", description: "Telusuri proyek pilihan" },
+      lab: { label: "Lab developer", description: "Jelajahi cuplikan source dan tur proyek terpandu" },
       journal: { label: "Catatan engineering", description: "Catatan teknis dan tema implementasi" },
       journey: { label: "Perjalanan", description: "Lini masa pelatihan dan pendidikan" },
       contact: { label: "Kontak", description: "Email, GitHub, dan LinkedIn" },
@@ -670,6 +679,11 @@ const id = {
     linkCopied: "Tautan proyek disalin! ✓",
     linkCopyFailed: "Tidak dapat menyalin tautan. Coba lagi atau salin dari bilah alamat browser Anda.",
   },
+  lab: {
+    eyebrow: "Lab developer",
+    title: "Lihat bagaimana proyek dibangun.",
+    description: "Jelajahi cuplikan source asli dan tur terpandu dari tiga proyek pilihan.",
+  },
   journey: {
     eyebrow: "Perjalanan belajar",
     title: "Pelatihan & pendidikan.",
@@ -695,7 +709,7 @@ const id = {
     ],
   },
   contact: {
-    kicker: "06 / Kontak",
+    kicker: "07 / Kontak",
     titleLead: "Mari membangun sesuatu yang",
     titleAccent: "bermakna.",
     description:

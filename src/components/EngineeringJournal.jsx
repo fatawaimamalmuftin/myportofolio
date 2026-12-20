@@ -5,7 +5,7 @@ function EngineeringJournal({ copy, projects, onOpenProject }) {
     <section className="section section-muted engineering-journal-section" id="journal">
       <div className="container">
         <div className="section-heading" data-reveal>
-          <div className="section-eyebrow"><span>04</span>{copy.eyebrow}</div>
+          <div className="section-eyebrow"><span>05</span>{copy.eyebrow}</div>
           <h2>{copy.title}</h2>
           <p>{copy.description}</p>
         </div>
