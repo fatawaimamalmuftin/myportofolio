@@ -14,7 +14,37 @@ import {
 import { translations } from "./translations";
 
 const LANGUAGE_STORAGE_KEY = "portfolio-language";
+const PROJECT_QUERY_PARAM = "project";
 const SECTION_IDS = ["about", "skills", "projects", "journey", "contact"];
+
+function findProjectByKey(key) {
+  if (!key) return null;
+  return projects.find((project) => project.key === key) || null;
+}
+
+function getInitialQuickViewProject() {
+  try {
+    const key = new URLSearchParams(window.location.search).get(PROJECT_QUERY_PARAM);
+    return findProjectByKey(key);
+  } catch {
+    return null;
+  }
+}
+
+function updateProjectQuery(key) {
+  try {
+    const url = new URL(window.location.href);
+    if (key) {
+      url.searchParams.set(PROJECT_QUERY_PARAM, key);
+    } else {
+      url.searchParams.delete(PROJECT_QUERY_PARAM);
+    }
+    url.hash = "projects";
+    window.history.replaceState(window.history.state, "", url);
+  } catch {
+    // The quick view still works when history updates are unavailable.
+  }
+}
 
 function ProjectVisual({ variant, t }) {
   const item = t.projectData?.[variant]?.visual;
@@ -152,7 +182,8 @@ function App() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [shareStatus, setShareStatus] = useState("idle");
   const [commandOpen, setCommandOpen] = useState(false);
-  const [quickViewProject, setQuickViewProject] = useState(null);
+  const [quickViewProject, setQuickViewProject] = useState(getInitialQuickViewProject);
+  const [quickViewCopyStatus, setQuickViewCopyStatus] = useState("idle");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [language, setLanguage] = useState(getInitialLanguage);
@@ -343,6 +374,22 @@ function App() {
     return () => window.clearTimeout(timeoutId);
   }, [shareStatus]);
 
+  useEffect(() => {
+    if (quickViewCopyStatus !== "copied") return undefined;
+    const timeoutId = window.setTimeout(() => setQuickViewCopyStatus("idle"), 2400);
+    return () => window.clearTimeout(timeoutId);
+  }, [quickViewCopyStatus]);
+
+  useEffect(() => {
+    if (!quickViewProject) return undefined;
+    const focusProjects = () => {
+      const target = document.getElementById("projects");
+      target?.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    const frameId = window.requestAnimationFrame(focusProjects);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [quickViewProject]);
+
   const filteredProjects = projects.filter((project) => {
     const matchesFilter = projectFilter === "all" || project.filterCategory === projectFilter;
     const content = getProjectCopy(t, project);
@@ -430,6 +477,36 @@ function App() {
     } else {
       window.location.href = `mailto:${email}`;
     }
+  };
+
+  const openQuickView = (project) => {
+    setQuickViewCopyStatus("idle");
+    setQuickViewProject(project);
+    updateProjectQuery(project.key);
+  };
+
+  const closeQuickView = () => {
+    setQuickViewProject(null);
+    setQuickViewCopyStatus("idle");
+    updateProjectQuery(null);
+  };
+
+  const handleCopyProjectLink = async (project) => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set(PROJECT_QUERY_PARAM, project.key);
+      url.hash = "projects";
+      const copied = await copyShareLink(url.toString());
+      setQuickViewCopyStatus(copied ? "copied" : "failed");
+    } catch {
+      setQuickViewCopyStatus("failed");
+    }
+  };
+
+  const handleSkillSelect = (skill) => {
+    setProjectFilter("all");
+    setProjectSearch(skill);
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const goToSection = (sectionId) => {
@@ -673,11 +750,25 @@ function App() {
                     <div className="skill-card-number">0{index + 1}</div>
                     <h3>{groupCopy.title}</h3>
                     <p>{groupCopy.description}</p>
-                    <div className="tag-list">{group.skills.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div>
+                    <div className="tag-list">
+                      {group.skills.map((skill) => (
+                        <button
+                          className="tag skill-tag"
+                          type="button"
+                          key={skill}
+                          onClick={() => handleSkillSelect(skill)}
+                          aria-label={t.skills.skillButtonLabel.replace("{skill}", skill)}
+                          title={t.skills.skillButtonLabel.replace("{skill}", skill)}
+                        >
+                          {skill}
+                        </button>
+                      ))}
+                    </div>
                   </article>
                 );
               })}
             </div>
+            <p className="skill-hint">{t.skills.hint}</p>
             <div className="learning-panel panel" data-reveal>
               <div>
                 <span className="panel-kicker">{t.skills.learningKicker}</span>
@@ -748,7 +839,7 @@ function App() {
                   content={getProjectCopy(t, project)}
                   t={t}
                   key={project.key}
-                  onQuickView={setQuickViewProject}
+                  onQuickView={openQuickView}
                 />
               ))}
             </div>
@@ -866,7 +957,9 @@ function App() {
         project={quickViewProject}
         content={quickViewContent}
         copy={t.quickView}
-        onClose={() => setQuickViewProject(null)}
+        onClose={closeQuickView}
+        onCopyLink={handleCopyProjectLink}
+        copyStatus={quickViewCopyStatus}
       />
 
       <PrintResume t={t} />

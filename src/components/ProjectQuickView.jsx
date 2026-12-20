@@ -1,7 +1,15 @@
 import { useRef } from "react";
 import { useDialogAccessibility } from "../hooks/useDialogAccessibility";
 
-function ProjectQuickView({ project, content, copy, onClose, titleId = "project-quickview-title" }) {
+function ProjectQuickView({
+  project,
+  content,
+  copy,
+  onClose,
+  onCopyLink,
+  copyStatus = "idle",
+  titleId = "project-quickview-title",
+}) {
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
   const isOpen = Boolean(project);
@@ -86,25 +94,42 @@ function ProjectQuickView({ project, content, copy, onClose, titleId = "project-
         ) : null}
 
         <div className="quickview-footer">
-          {content.links.length > 0 ? (
-            <div className="quickview-links">
-              {content.links.map((link) => (
-                <a
-                  key={link.href}
-                  className="button button-secondary"
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p className="quickview-no-links">{copy.noLinks}</p>
-          )}
+          <div className="quickview-actions">
+            {content.links.length > 0 ? (
+              <div className="quickview-links">
+                {content.links.map((link) => (
+                  <a
+                    key={link.href}
+                    className="button button-secondary"
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="quickview-no-links">{copy.noLinks}</p>
+            )}
+            <button
+              className={"button button-secondary quickview-copy-link" + (copyStatus === "copied" ? " is-confirmed" : "")}
+              type="button"
+              onClick={() => onCopyLink?.(project)}
+              aria-label={copy.copyLink}
+            >
+              {copyStatus === "copied" ? copy.linkCopied : copy.copyLink}
+            </button>
+          </div>
           <button className="button button-primary" type="button" onClick={onClose}>{copy.backToProjects}</button>
         </div>
+        <p
+          className={"share-status quickview-copy-status" + (copyStatus === "failed" ? " is-error" : "")}
+          role="status"
+          aria-live="polite"
+        >
+          {copyStatus === "copied" ? copy.linkCopied : copyStatus === "failed" ? copy.linkCopyFailed : ""}
+        </p>
       </div>
     </div>
   );

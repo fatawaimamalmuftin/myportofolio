@@ -101,6 +101,8 @@ const en = {
       { detail: "Building familiarity with typed JavaScript and applying it in project work." },
       { detail: "Studying the language fundamentals and practicing through small exercises." },
     ],
+    hint: "Select a technology to see related projects.",
+    skillButtonLabel: "Show projects using {skill}",
   },
   projects: {
     eyebrow: "Selected work",
@@ -266,6 +268,9 @@ const en = {
     technologies: "Technologies",
     noLinks: "No public link is currently available for this project.",
     backToProjects: "Back to projects",
+    copyLink: "Copy project link",
+    linkCopied: "Project link copied! ✓",
+    linkCopyFailed: "Couldn't copy the link. Try again or copy it from your browser's address bar.",
   },
   journey: {
     eyebrow: "Learning journey",
@@ -438,6 +443,8 @@ const id = {
       { detail: "Membangun pemahaman tentang JavaScript bertipe dan menerapkannya dalam pekerjaan proyek." },
       { detail: "Mempelajari dasar-dasar bahasa dan berlatih melalui latihan kecil." },
     ],
+    hint: "Pilih teknologi untuk melihat proyek terkait.",
+    skillButtonLabel: "Tampilkan proyek yang memakai {skill}",
   },
   projects: {
     eyebrow: "Karya pilihan",
@@ -603,6 +610,9 @@ const id = {
     technologies: "Teknologi",
     noLinks: "Tautan publik untuk proyek ini saat ini tidak tersedia.",
     backToProjects: "Kembali ke proyek",
+    copyLink: "Salin tautan proyek",
+    linkCopied: "Tautan proyek disalin! ✓",
+    linkCopyFailed: "Tidak dapat menyalin tautan. Coba lagi atau salin dari bilah alamat browser Anda.",
   },
   journey: {
     eyebrow: "Perjalanan belajar",

@@ -193,10 +193,12 @@ img { display: block; max-width: 100%; }
 .button-primary:hover { background: linear-gradient(110deg,#e8dcff,#c59af9); }
 .button-secondary { border-color: rgba(255,255,255,.13); color: #e6e0ef; background: rgba(255,255,255,.045); }
 .button-secondary:hover { border-color: rgba(195,170,255,.4); background: rgba(160,125,224,.12); }
-.share-portfolio-button.is-confirmed { border-color: rgba(155, 230, 190, .5); color: #c9f5de; background: rgba(73, 170, 120, .16); }
+.share-portfolio-button.is-confirmed,
+.quickview-copy-link.is-confirmed { border-color: rgba(155, 230, 190, .5); color: #c9f5de; background: rgba(73, 170, 120, .16); }
 .share-status { min-height: 22px; margin: 14px 0 0; color: #a9e2c2; font-size: .78rem; line-height: 1.5; }
 .share-status.is-error { color: #ffc2c2; }
-.site-shell[data-theme="light"] .share-portfolio-button.is-confirmed { border-color: rgba(43, 138, 92, .45); color: #1d6343; background: rgba(71, 168, 117, .12); }
+.site-shell[data-theme="light"] .share-portfolio-button.is-confirmed,
+.site-shell[data-theme="light"] .quickview-copy-link.is-confirmed { border-color: rgba(43, 138, 92, .45); color: #1d6343; background: rgba(71, 168, 117, .12); }
 .site-shell[data-theme="light"] .share-status { color: #1d6343; }
 .site-shell[data-theme="light"] .share-status.is-error { color: #a02c2c; }
 .hero-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 42px; color: #81798e; font-size: .84rem; }
@@ -294,6 +296,10 @@ img { display: block; max-width: 100%; }
   border: 1px solid rgba(190,164,242,.13); border-radius: 999px;
   color: #c9b9e3; background: rgba(141,104,197,.1); font-size: .72rem; line-height: 1.2;
 }
+.skill-tag { transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease; }
+.skill-tag:hover { border-color: rgba(207,184,255,.48); color: #f0e6ff; background: rgba(154,112,222,.23); transform: translateY(-1px); }
+.skill-tag:focus-visible { outline: 2px solid #c4a9ff; outline-offset: 3px; border-color: rgba(207,184,255,.48); background: rgba(154,112,222,.23); }
+.skill-hint { margin: 16px 0 0; color: #9187a3; font-size: .78rem; line-height: 1.6; }
 .learning-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; align-items: center; margin-top: 18px; padding: 29px; }
 .learning-panel h3 { margin: 12px 0 7px; font-family: var(--display); font-size: 1.4rem; letter-spacing: -.04em; }
 .learning-panel > div:first-child p { max-width: 360px; margin: 0; color: #9a92a8; font-size: .84rem; line-height: 1.65; }
@@ -622,9 +628,11 @@ img { display: block; max-width: 100%; }
 .quickview-body p { margin: 0; color: #aba1b8; font-size: .84rem; line-height: 1.7; }
 .quickview-body ul { display: grid; gap: 8px; padding: 0 0 0 17px; margin: 0; color: #c0b7cd; font-size: .8rem; line-height: 1.55; }
 .quickview-dialog > .project-note { margin-top: 22px; }
-.quickview-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.quickview-footer { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.quickview-actions { display: grid; gap: 10px; min-width: 0; }
 .quickview-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.quickview-links .button { min-height: 42px; padding-inline: 16px; font-size: .8rem; }
+.quickview-links .button, .quickview-copy-link { min-height: 42px; padding-inline: 16px; font-size: .8rem; }
+.quickview-copy-status { width: 100%; margin-top: 0; }
 .quickview-no-links { margin: 0; color: #a69bb5; font-size: .78rem; }
 
 .back-to-top {
@@ -743,6 +751,9 @@ html[data-theme="light"] body {
 .site-shell[data-theme="light"] .skill-card h3 { color: #3b2c4e; }
 .site-shell[data-theme="light"] .skill-card > p { color: #776e82; }
 .site-shell[data-theme="light"] .tag { border-color: rgba(121,87,164,.17); color: #664889; background: rgba(145,108,190,.09); }
+.site-shell[data-theme="light"] .skill-tag:hover,
+.site-shell[data-theme="light"] .skill-tag:focus-visible { border-color: rgba(121,87,164,.42); color: #3b2c4e; background: rgba(145,108,190,.18); }
+.site-shell[data-theme="light"] .skill-hint { color: #776e82; }
 .site-shell[data-theme="light"] .learning-panel h3 { color: #3b2c4e; }
 .site-shell[data-theme="light"] .learning-panel > div:first-child p { color: #776e82; }
 .site-shell[data-theme="light"] .learning-item { border-color: rgba(83,61,112,.12); background: rgba(245,240,250,.8); }
