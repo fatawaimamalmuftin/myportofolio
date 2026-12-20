@@ -4,7 +4,8 @@ import CommandPalette from "./components/CommandPalette";
 import InteractiveCursor from "./components/InteractiveCursor";
 import ProjectQuickView from "./components/ProjectQuickView";
 import ProjectCaseStudy from "./components/ProjectCaseStudy";
-import { caseStudyCopy } from "./experienceData";
+import RecruiterOverview from "./components/RecruiterOverview";
+import { caseStudyCopy, recruiterModeCopy } from "./experienceData";
 import PrintResume from "./components/PrintResume";
 import usePortfolioMotion from "./hooks/usePortfolioMotion";
 import {
@@ -206,6 +207,7 @@ function App() {
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickViewProject, setQuickViewProject] = useState(getInitialQuickViewProject);
   const [caseStudyProject, setCaseStudyProject] = useState(null);
+  const [recruiterOpen, setRecruiterOpen] = useState(false);
   const [quickViewCopyStatus, setQuickViewCopyStatus] = useState("idle");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -620,6 +622,17 @@ function App() {
   };
 
   const quickViewContent = quickViewProject ? getProjectCopy(t, quickViewProject) : null;
+  const recruiterCopy = recruiterModeCopy[language];
+  const featuredProjects = projects.filter((project) => project.caseStudy);
+  const recruiterProjectContent = Object.fromEntries(featuredProjects.map((project) => [project.key, getProjectCopy(t, project)]));
+  const openRecruiterCaseStudy = (project) => {
+    setRecruiterOpen(false);
+    window.setTimeout(() => setCaseStudyProject(project), 0);
+  };
+  const printFromRecruiter = () => {
+    setRecruiterOpen(false);
+    window.setTimeout(() => window.print(), 100);
+  };
 
   return (
     <div className="site-shell" data-theme={theme} id="top">
@@ -684,6 +697,16 @@ function App() {
               <span className="command-trigger-icon" aria-hidden="true">⌘</span>
               <span className="command-trigger-label">{t.nav.quickJump}</span>
               <kbd>Ctrl/⌘ K</kbd>
+            </button>
+            <button
+              className="recruiter-mode-trigger"
+              type="button"
+              onClick={() => setRecruiterOpen(true)}
+              aria-haspopup="dialog"
+              aria-label={recruiterCopy.button}
+              title={recruiterCopy.button}
+            >
+              <span aria-hidden="true">R</span><span className="recruiter-mode-label">{recruiterCopy.button}</span>
             </button>
             <button
               className="theme-toggle"
@@ -1066,6 +1089,18 @@ function App() {
         actions={commandActions}
         copy={t.command}
       />
+
+      {recruiterOpen ? (
+        <RecruiterOverview
+          copy={recruiterCopy}
+          projects={featuredProjects}
+          contentByKey={recruiterProjectContent}
+          profile={cvProfile}
+          onClose={() => setRecruiterOpen(false)}
+          onOpenCaseStudy={openRecruiterCaseStudy}
+          onPrint={printFromRecruiter}
+        />
+      ) : null}
 
       <ProjectCaseStudy
         key={caseStudyProject?.key ?? "closed"}
