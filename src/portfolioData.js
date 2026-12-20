@@ -16,6 +16,13 @@ export const projects = [
     title: "PodLab",
     filterCategory: "full-stack",
     technologies: ["React", "TypeScript", "Go", "Gin", "PostgreSQL", "JWT", "Argon2id", "OpenAPI"],
+    stackMap: {
+      interface: ["React", "TypeScript"],
+      api: ["Go", "Gin", "REST API"],
+      data: ["PostgreSQL"],
+      security: ["JWT", "Argon2id"],
+      runtime: ["FakeRuntime", "Mock payment & AI providers"],
+    },
     visual: "podlab",
     links: [
       { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/podlab-platform" },
@@ -28,6 +35,12 @@ export const projects = [
     title: "EventHub",
     filterCategory: "full-stack",
     technologies: ["React 19", "Redux Toolkit", "Tailwind CSS", "Go", "Gin", "PostgreSQL", "Redis", "Swagger"],
+    stackMap: {
+      interface: ["React 19", "Redux Toolkit", "Tailwind CSS"],
+      api: ["Go", "Gin", "REST API"],
+      data: ["PostgreSQL", "Redis"],
+      contract: ["Swagger"],
+    },
     visual: "eventhub",
     links: [
       { labelKey: "combinedRepo", href: "https://github.com/fatawaimamalmuftin/EventhHub-Apps" },
@@ -42,6 +55,12 @@ export const projects = [
     title: "E-Wallet",
     filterCategory: "full-stack",
     technologies: ["React", "Vite", "Go", "Gin", "PostgreSQL", "Redis", "JWT", "Xendit"],
+    stackMap: {
+      interface: ["React", "Vite", "Redux Toolkit"],
+      api: ["Go", "Gin", "REST API"],
+      data: ["PostgreSQL", "Redis"],
+      payments: ["Xendit"],
+    },
     visual: "wallet",
     links: [
       { labelKey: "frontendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_frontend" },
@@ -54,6 +73,12 @@ export const projects = [
     title: "ShortLink API",
     filterCategory: "backend",
     technologies: ["Go", "Gin", "PostgreSQL", "Redis", "JWT", "Argon2id", "Docker Compose"],
+    stackMap: {
+      api: ["Go", "Gin", "REST API"],
+      data: ["PostgreSQL"],
+      security: ["JWT", "Argon2id"],
+      session: ["Redis token blacklist"],
+    },
     visual: "shortlink",
     links: [
       { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/be-short-link" },
@@ -65,6 +90,12 @@ export const projects = [
     title: "AI News Summarizer",
     filterCategory: "ai",
     technologies: ["PHP 8.2", "IBM Granite", "Replicate API", "HTML", "JavaScript"],
+    stackMap: {
+      interface: ["HTML", "JavaScript"],
+      app: ["PHP 8.2"],
+      ai: ["IBM Granite 3.3 8B"],
+      integration: ["Replicate API"],
+    },
     image: aiImage,
     links: [
       { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/ai-news-summarizer" },
@@ -76,6 +107,11 @@ export const projects = [
     title: "MovieCatalog",
     filterCategory: "frontend",
     technologies: ["HTML", "JavaScript", "Tailwind CSS", "Axios", "TMDB API"],
+    stackMap: {
+      interface: ["HTML", "JavaScript", "Tailwind CSS"],
+      http: ["Axios"],
+      data: ["TMDB API"],
+    },
     image: movieImage,
     links: [],
   },
@@ -85,6 +121,11 @@ export const projects = [
     title: "LKSA Information System",
     filterCategory: "academic",
     technologies: ["PHP", "CodeIgniter 3", "MySQL", "Bootstrap"],
+    stackMap: {
+      interface: ["Bootstrap"],
+      app: ["PHP", "CodeIgniter 3"],
+      data: ["MySQL"],
+    },
     image: lksaImage,
     links: [],
   },

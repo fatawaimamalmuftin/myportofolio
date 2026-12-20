@@ -23,6 +23,8 @@ function ProjectQuickView({
 
   if (!project || !content) return null;
 
+  const stackMapEntries = Object.entries(project.stackMap ?? {});
+
   return (
     <div
       className="quickview-backdrop"
@@ -72,6 +74,29 @@ function ProjectQuickView({
               <h3>{copy.overview}</h3>
               <p>{content.description}</p>
             </section>
+
+            {stackMapEntries.length > 0 ? (
+              <section className="stack-map" aria-label={copy.stackMap}>
+                <div className="stack-map-heading">
+                  <h3>{copy.stackMap}</h3>
+                  <p>{copy.stackMapHelper}</p>
+                </div>
+                <ul className="stack-map-grid">
+                  {stackMapEntries.map(([layerKey, items]) => (
+                    <li className="stack-map-card" key={layerKey}>
+                      <span className="stack-map-layer">
+                        {copy.stackMapLayers?.[layerKey] ?? layerKey}
+                      </span>
+                      <div className="tag-list">
+                        {(items ?? []).map((item) => (
+                          <span className="tag" key={item}>{item}</span>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
             <section aria-label={copy.highlights}>
               <h3>{copy.highlights}</h3>
