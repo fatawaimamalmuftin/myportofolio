@@ -1,698 +1,560 @@
-import { useState } from "react";
-import ImageModal from "./components/ImageModal";
-import amI from './assets/profile.png'
-import belimudah from './assets/belimudah.png'
-import lksa from './assets/lksa.png'
-import chatbot from './assets/chatbot.png'
-import movie from './assets/movie.png'
+import { useEffect, useState } from "react";
+import profileImage from "./assets/profile.webp";
+import lksaImage from "./assets/lksa.webp";
+import movieImage from "./assets/movie.webp";
+import aiImage from "./assets/chatbot.webp";
 
-function App() {
-  const [menu, setMenu] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
+const projects = [
+  {
+    number: "01",
+    title: "PodLab",
+    category: "Full-stack SaaS proof of concept",
+    status: "Hosted proof of concept",
+    description:
+      "A multi-module platform prototype that brings authentication, a wallet ledger, payment intents, container templates, and an AI service marketplace into one workspace.",
+    highlights: [
+      "Go and Gin REST API with PostgreSQL-backed workflows",
+      "React and TypeScript dashboard with authenticated modules",
+      "JWT sessions, Argon2id password hashing, OpenAPI contract, and idempotent operations",
+    ],
+    technologies: ["React", "TypeScript", "Go", "Gin", "PostgreSQL", "JWT", "Argon2id", "OpenAPI"],
+    visual: "podlab",
+    note:
+      "Scope note: payment and AI providers are deterministic mocks. Container actions use FakeRuntime; the project does not process real money, call an external AI provider, or execute user workloads in Docker.",
+    links: [
+      { label: "Source code", href: "https://github.com/fatawaimamalmuftin/podlab-platform" },
+      { label: "Hosted preview", href: "https://podlab-platform.vercel.app" },
+    ],
+  },
+  {
+    number: "02",
+    title: "EventHub",
+    category: "Community and event platform",
+    status: "Frontend preview",
+    description:
+      "A full-stack application for discovering events, joining or creating activities, exploring communities, and managing user profiles.",
+    highlights: [
+      "React 19 frontend with Redux Toolkit, Redux Persist, and React Router",
+      "Go and Gin backend connected to PostgreSQL and Redis",
+      "Authentication, event participation, community pages, and an admin dashboard",
+    ],
+    technologies: ["React 19", "Redux Toolkit", "Tailwind CSS", "Go", "Gin", "PostgreSQL", "Redis", "Swagger"],
+    visual: "eventhub",
+    note:
+      "The hosted link is a frontend preview. The backend source is available separately on GitHub.",
+    links: [
+      { label: "Combined repository", href: "https://github.com/fatawaimamalmuftin/EventhHub-Apps" },
+      { label: "Frontend", href: "https://github.com/fatawaimamalmuftin/eventhub" },
+      { label: "Backend", href: "https://github.com/fatawaimamalmuftin/eventhub-be" },
+      { label: "Frontend preview", href: "https://eventhub-vert-beta.vercel.app" },
+    ],
+  },
+  {
+    number: "03",
+    title: "E-Wallet",
+    category: "Koda Academy team project",
+    status: "Bootcamp project",
+    description:
+      "A digital wallet application developed as a team learning project, covering account access, wallet operations, transaction history, and payment top-ups.",
+    highlights: [
+      "React and Vite frontend with Redux Toolkit and form handling",
+      "Go and Gin REST API with PostgreSQL and Redis",
+      "Authentication, transaction PIN, peer-to-peer transfers, and Xendit top-up flows",
+    ],
+    technologies: ["React", "Vite", "Go", "Gin", "PostgreSQL", "Redis", "JWT", "Xendit"],
+    visual: "wallet",
+    note:
+      "Completed as part of the Koda Academy team project (Regu Mawar). The linked repositories are forks of the upstream project.",
+    links: [
+      { label: "Frontend repository", href: "https://github.com/fatawaimamalmuftin/e-wallet_frontend" },
+      { label: "Backend repository", href: "https://github.com/fatawaimamalmuftin/e-wallet_backend" },
+    ],
+  },
+  {
+    number: "04",
+    title: "ShortLink API",
+    category: "Go backend API project",
+    status: "GitHub repository",
+    description:
+      "A backend API for authenticated, user-owned short-link management. Users can create links with custom slugs, list their saved links, and delete links they own.",
+    highlights: [
+      "Go and Gin REST API with PostgreSQL through pgx connection pooling",
+      "JWT authentication, Argon2id password hashing, and Redis-backed token blacklist for logout",
+      "User-scoped link creation, listing, and deletion with custom slug validation",
+    ],
+    technologies: ["Go", "Gin", "PostgreSQL", "Redis", "JWT", "Argon2id", "Docker Compose"],
+    visual: "shortlink",
+    note:
+      "The current repository focuses on authenticated link management. A public redirect endpoint and live demo are not included.",
+    links: [
+      { label: "Source code", href: "https://github.com/fatawaimamalmuftin/be-short-link" },
+    ],
+  },
+  {
+    number: "05",
+    title: "AI News Summarizer",
+    category: "AI-assisted web application",
+    status: "Personal project",
+    description:
+      "A small web application that turns long news text into easier-to-read summaries with selectable output formats.",
+    highlights: [
+      "Built with native PHP 8.2",
+      "Connects to IBM Granite 3.3 8B Instruct through the Replicate API",
+      "Supports concise, detailed, and bullet-point summaries",
+    ],
+    technologies: ["PHP 8.2", "IBM Granite", "Replicate API", "HTML", "JavaScript"],
+    image: aiImage,
+    imageAlt: "AI News Summarizer project preview",
+    note: "",
+    links: [
+      { label: "Source code", href: "https://github.com/fatawaimamalmuftin/ai-news-summarizer" },
+    ],
+  },
+  {
+    number: "06",
+    title: "MovieCatalog",
+    category: "Movie discovery interface",
+    status: "Archived project",
+    description:
+      "A movie catalogue interface for browsing popular films and viewing movie information through data from The Movie Database API.",
+    highlights: [
+      "HTML and JavaScript interface styled with Tailwind CSS via CDN",
+      "Axios for HTTP requests and TMDB API integration",
+      "A simple multi-page movie browsing experience",
+    ],
+    technologies: ["HTML", "JavaScript", "Tailwind CSS", "Axios", "TMDB API"],
+    image: movieImage,
+    imageAlt: "MovieCatalog project preview",
+    note:
+      "The previous live demo is currently unavailable. The public source repository is being reviewed for credential hygiene, so this entry is presented as an archived project without a source or demo link.",
+    links: [],
+  },
+  {
+    number: "07",
+    title: "LKSA Information System",
+    category: "Academic thesis project",
+    status: "Academic project",
+    description:
+      "A web-based information system created for an academic project to support data and activity management for a social welfare foundation.",
+    highlights: [
+      "PHP application built with CodeIgniter 3",
+      "MySQL database integration",
+      "Responsive interface using Bootstrap",
+    ],
+    technologies: ["PHP", "CodeIgniter 3", "MySQL", "Bootstrap"],
+    image: lksaImage,
+    imageAlt: "LKSA Information System project preview",
+    note: "Final academic project (2024). A public repository link is not currently available.",
+    links: [],
+  },
+];
 
-  const skills = [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "React",
-    "Tailwind CSS",
-    "Redux Toolkit",
-    "Node.js",
-    "Express",
-    "Go",
-    "Gin",
-    "PHP",
-    "CodeIgniter 3",
-    "MySQL",
-    "PostgreSQL",
-    "Git",
-    "GitHub",
-    "Linux",
-    "Docker",
-  ];
+const skillGroups = [
+  {
+    title: "Frontend",
+    description: "Building responsive interfaces and application flows.",
+    skills: ["JavaScript", "React", "Redux Toolkit", "React Router", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    title: "Backend",
+    description: "Designing APIs and implementing application logic.",
+    skills: ["Go", "Gin", "Node.js", "Express", "PHP", "CodeIgniter 3", "REST APIs", "JWT"],
+  },
+  {
+    title: "Data and tooling",
+    description: "Working with persistence, development tools, and API contracts.",
+    skills: ["PostgreSQL", "MySQL", "Redis", "Docker", "Linux", "Git", "GitHub", "Swagger / OpenAPI"],
+  },
+  {
+    title: "Quality practices",
+    description: "Testing and maintaining predictable application behavior.",
+    skills: ["API Testing", "Jest Fundamentals", "Unit Testing", "CI/CD Fundamentals", "Argon2id"],
+  },
+];
 
-  const projects = [
-    {
-      title: "BeliMudah",
-      description:
-        "An e-commerce web application that allows users to browse products, manage their cart and wishlist, place orders, and manage their profile through a clean and responsive interface.",
-      tech: ["React", "JavaScript", "Tailwind CSS", "Context API", "React Router"],
-      image: belimudah,
-      git: "https://github.com/fatawaimamalmuftin/koda-b8-react"
-    },
-    {
-      title: "MovieCatalog",
-      description:
-        "A movie catalog website that allows users to explore movies and view movie information through a clean and responsive interface.",
-      tech: ["React", "JavaScript", "Tailwind CSS", "API"],
-      image: movie,
-      git: "https://github.com/fatawaimamalmuftin/MovieCatalogueApps"
-    },
-    {
-      title: "AI News Summarizer",
-      description:
-        "A web application that summarizes news articles using AI and presents the results in a simple interface.",
-      tech: ["PHP Native", "API", "JavaScript"],
-      image: chatbot,
-      git: "https://github.com/fatawaimamalmuftin?tab=repositories&q=ai"
-    },
-    {
-      title: "LKSA Information System",
-      description:
-        "A web-based information system developed to manage LKSA data and activities.",
-      tech: ["PHP", "CodeIgniter 3", "MySQL"],
-      image: lksa,
-      git: "https://github.com/fatawaimamalmuftin?tab=repositories&q=lksa"
-    },
-  ];
+const learningSkills = [
+  {
+    name: "TypeScript",
+    level: "Self-directed learning",
+    detail: "Building familiarity with typed JavaScript and applying it in project work.",
+  },
+  {
+    name: "Python",
+    level: "Self-directed learning",
+    detail: "Studying the language fundamentals and practicing through small exercises.",
+  },
+];
 
-  const experiences = [
-    {
-      year: "2026",
-      title: "Full Stack Development",
-      place: "Koda Academy",
-      description:
-        "Learning frontend, backend, database, REST API and application deployment.",
-    },
-    {
-      year: "2025",
-      title: "S1 Sistem Informasi",
-      place: "Universitas Batam",
-      description:
-        "Graduated from Information Systems and developed a web-based information system as a final project.",
-    },
-  ];
-
-  const goTo = (id) => {
-    document.getElementById(id).scrollIntoView({
-      behavior: "smooth",
-    });
-
-    setMenu(false);
+function ProjectVisual({ variant }) {
+  const labels = {
+    podlab: { title: "PodLab workspace", subtitle: "Platform overview", metric: "Services", values: ["Wallet", "Containers", "AI catalog"] },
+    eventhub: { title: "EventHub", subtitle: "Explore communities", metric: "Discover", values: ["Events", "Communities", "My activity"] },
+    wallet: { title: "E-Wallet", subtitle: "Account overview", metric: "Wallet", values: ["Balance", "Transfers", "History"] },
+    shortlink: { title: "ShortLink API", subtitle: "Link management", metric: "My links", values: ["Create", "My links", "Access"] },
   };
-  
+  const item = labels[variant];
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#0d0915] text-white">
-      {/* Background Glow */}
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute -left-25 top-25 h-25 w-25 rounded-full bg-purple-600/20 blur-[120px]" />
+    <div className={"project-visual project-visual--" + variant} aria-hidden="true">
+      <div className="visual-window">
+        <div className="visual-toolbar">
+          <span className="visual-dots"><i /><i /><i /></span>
+          <span>{item.title}</span>
+          <span className="visual-toolbar-mark">●</span>
+        </div>
+        <div className="visual-content">
+          <div className="visual-sidebar">
+            <span className="visual-sidebar-logo" />
+            <i /><i /><i /><i />
+          </div>
+          <div className="visual-main">
+            <span className="visual-overline">{item.subtitle}</span>
+            <div className="visual-title-row">
+              <strong>{item.metric}</strong>
+              <span className="visual-mini-button">Overview</span>
+            </div>
+            <div className="visual-metrics">
+              {item.values.map((value, index) => (
+                <div className="visual-metric" key={value}>
+                  <span>{value}</span>
+                  <b>{index === 0 ? "Active" : index === 1 ? "Ready" : "View"}</b>
+                </div>
+              ))}
+            </div>
+            <div className="visual-chart">
+              <span /><span /><span /><span /><span /><span /><span />
+            </div>
+          </div>
+        </div>
+      </div>
+      <span className="visual-caption">Interface concept</span>
+    </div>
+  );
+}
 
-        <div className="absolute -right-25 top-100 h-87.5 w-87.5 rounded-full bg-violet-500/15 blur-[130px]" />
+function ExternalLinks({ links }) {
+  if (!links || links.length === 0) return null;
 
-        <div className="absolute -bottom-25 left-[30%] h-87.5 w-87.5 rounded-full bg-fuchsia-500/10 blur-[130px]" />
+  return (
+    <div className="project-links">
+      {links.map((link) => (
+        <a
+          key={link.href}
+          className="project-link"
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {link.label}<span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function ProjectCard({ project }) {
+  return (
+    <article className="project-card">
+      <div className="project-media">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <ProjectVisual variant={project.visual} />
+        )}
+        <span className="project-status">{project.status}</span>
       </div>
 
-      {/* Navbar */}
-      <nav className="fixed left-0 right-0 top-0 z-50 px-4 py-4">
-        <div className="glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-5 py-3">
-          {/* Logo */}
-          <button
-            onClick={() => goTo("home")}
-            className="font-display text-xl font-semibold"
-          >
-            Fatawa Imam Al Muftin<span className="text-purple-400">.</span>
-          </button>
-
-          {/* Desktop Menu */}
-          <div className="hidden items-center gap-2 md:flex">
-            <button
-              onClick={() => goTo("home")}
-              className="rounded-full px-4 py-2 text-sm text-white/60 transition hover:bg-white/10 hover:text-white"
-            >
-              Home
-            </button>
-
-            <button
-              onClick={() => goTo("about")}
-              className="rounded-full px-4 py-2 text-sm text-white/60 transition hover:bg-white/10 hover:text-white"
-            >
-              About
-            </button>
-
-            <button
-              onClick={() => goTo("skills")}
-              className="rounded-full px-4 py-2 text-sm text-white/60 transition hover:bg-white/10 hover:text-white"
-            >
-              Skills
-            </button>
-
-            <button
-              onClick={() => goTo("projects")}
-              className="rounded-full px-4 py-2 text-sm text-white/60 transition hover:bg-white/10 hover:text-white"
-            >
-              Projects
-            </button>
-
-            <button
-              onClick={() => goTo("experience")}
-              className="rounded-full px-4 py-2 text-sm text-white/60 transition hover:bg-white/10 hover:text-white"
-            >
-              Experience
-            </button>
-          </div>
-
-          {/* Contact */}
-          <button
-            onClick={() => goTo("contact")}
-            className="hidden rounded-full border border-purple-300/20 bg-purple-500/20 px-5 py-2 text-sm text-purple-100 transition hover:bg-purple-500/30 md:block"
-          >
-            Contact Me
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMenu(!menu)}
-            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 md:hidden"
-          >
-            {menu ? "✕" : "☰"}
-          </button>
+      <div className="project-body">
+        <div className="project-meta">
+          <span>{project.number}</span><span>{project.category}</span>
         </div>
+        <h3>{project.title}</h3>
+        <p className="project-description">{project.description}</p>
+        <ul className="project-highlights">
+          {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+        </ul>
+        <div className="tag-list" aria-label="Technologies used">
+          {project.technologies.map((technology) => <span className="tag" key={technology}>{technology}</span>)}
+        </div>
+        {project.note ? <p className="project-note">{project.note}</p> : null}
+        <ExternalLinks links={project.links} />
+      </div>
+    </article>
+  );
+}
 
-        {/* Mobile Menu */}
-        {menu && (
-          <div className="glass mx-auto mt-2 max-w-6xl rounded-2xl border border-purple-400/30 bg-[#21182b] p-3 md:hidden">
-            <button
-              onClick={() => goTo("home")}
-              className="block w-full rounded-xl px-4 py-3 text-left text-white hover:bg-purple-500/20"
-            >
-              Home
-            </button>
+function SectionHeading({ number, eyebrow, title, description }) {
+  return (
+    <div className="section-heading">
+      <div className="section-eyebrow"><span>{number}</span>{eyebrow}</div>
+      <h2>{title}</h2>
+      {description ? <p>{description}</p> : null}
+    </div>
+  );
+}
 
-            <button
-              onClick={() => goTo("about")}
-              className="block w-full rounded-xl px-4 py-3 text-left text-white hover:bg-purple-500/20"
-            >
-              About
-            </button>
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
+  const closeMenu = () => setMenuOpen(false);
 
-            <button
-              onClick={() => goTo("skills")}
-              className="block w-full rounded-xl px-4 py-3 text-left text-white hover:bg-purple-500/20"
-            >
-              Skills
-            </button>
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // The selected theme still works when browser storage is unavailable.
+    }
+  }, [theme]);
 
-            <button
-              onClick={() => goTo("projects")}
-              className="block w-full rounded-xl px-4 py-3 text-left text-white hover:bg-purple-500/20"
-            >
-              Projects
-            </button>
-
-            <button
-              onClick={() => goTo("experience")}
-              className="block w-full rounded-xl px-4 py-3 text-left text-white hover:bg-purple-500/20"
-            >
-              Experience
-            </button>
-
-            <button
-              onClick={() => goTo("contact")}
-              className="mt-1 w-full rounded-xl bg-purple-500 px-4 py-3 text-left font-medium text-white hover:bg-purple-400"
-            >
-              Contact Me
-            </button>
+  return (
+    <div className="site-shell" data-theme={theme} id="top">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <nav className="nav container" aria-label="Main navigation">
+          <a className="brand" href="#top" onClick={closeMenu} aria-label="Fatawa Imam Al Muftin home">F<span>.</span></a>
+          <div className={"nav-menu" + (menuOpen ? " is-open" : "")} id="primary-menu">
+            <a href="#about" onClick={closeMenu}>About</a>
+            <a href="#skills" onClick={closeMenu}>Skills</a>
+            <a href="#projects" onClick={closeMenu}>Projects</a>
+            <a href="#journey" onClick={closeMenu}>Journey</a>
+            <a className="nav-contact" href="#contact" onClick={closeMenu}>Contact <span aria-hidden="true">↗</span></a>
           </div>
-        )}
-      </nav>
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={theme === "light"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z" /></svg>
+            )}
+          </button>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="primary-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span /><span />
+          </button>
+        </nav>
+      </header>
 
-      {/* Hero */}
-      <section
-        id="home"
-        className="mx-auto flex min-h-screen max-w-6xl items-center px-5 pb-20 pt-32"
-      >
-        <div className="grid w-full items-center gap-12 lg:grid-cols-2">
-          {/* Hero Text */}
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-300/20 bg-purple-500/10 px-4 py-2 text-sm text-purple-200 backdrop-blur-xl">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-purple-400" />
-              Available for opportunities
+      <main id="main">
+        <section className="hero-section">
+          <div className="hero-orb hero-orb-one" />
+          <div className="hero-orb hero-orb-two" />
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <div className="availability"><span className="availability-dot" />Open to junior developer opportunities</div>
+              <p className="hero-intro">Hello, I'm</p>
+              <h1>Fatawa Imam<span>Al Muftin.</span></h1>
+              <p className="hero-role">Full Stack Developer <span>·</span> Backend Focus</p>
+              <p className="hero-description">
+                I build web applications with a focus on practical backend systems,
+                clear API design, and interfaces that are easy to use.
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+                <a className="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+              </div>
+              <div className="hero-stack">
+                <span>Go</span><i /><span>React</span><i /><span>PostgreSQL</span><i /><span>Node.js</span>
+              </div>
             </div>
 
-            <p className="mb-3 text-sm uppercase tracking-[0.3em] text-purple-300/60">
-              Hello, I'm
-            </p>
-
-            <h1 className="font-display text-5xl leading-[1.1] sm:text-6xl lg:text-7xl">
-              Muftin
-              <span className="block bg-linear-to-r from-purple-300 via-violet-400 to-fuchsia-300 bg-clip-text text-transparent">
-                Full Stack
-              </span>
-              Developer.
-            </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/50 sm:text-lg">
-              I build modern web applications with a focus on clean
-              interfaces, reliable backend systems and meaningful user
-              experiences.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                onClick={() => goTo("projects")}
-                className="rounded-full bg-purple-500 px-6 py-3 font-medium transition hover:-translate-y-1 hover:bg-purple-400"
-              >
-                View My Projects →
-              </button>
-
-              <button
-                onClick={() => goTo("contact")}
-                className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-white/70 backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/10 hover:text-white"
-              >
-                Let's Talk
-              </button>
-            </div>
-
-            <div className="mt-10 flex flex-wrap gap-4 text-sm text-white/30">
-              <span>React</span>
-              <span>•</span>
-              <span>Go</span>
-              <span>•</span>
-              <span>PostgreSQL</span>
-              <span>•</span>
-              <span>Git</span>
-            </div>
-          </div>
-
-          {/* Hero Image */}
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute inset-0 rounded-[3rem] bg-purple-500/20 blur-3xl" />
-
-            <div className="glass-strong relative rounded-[2.5rem] p-3">
-              <div className="relative overflow-hidden rounded-4xl">
+            <div className="hero-portrait-wrap">
+              <div className="portrait-glow" />
+              <div className="portrait-card">
+                <div className="portrait-topline"><span>DEVELOPER PROFILE</span><span>01 / 01</span></div>
                 <img
-                  onClick={() => setSelectedImage(amI)}
-                  src={amI}
-                  alt="Fatawa"
-                  className="h-120 w-full cursor-pointer object-cover transition duration-700 hover:scale-105"
+                  src={profileImage}
+                  alt="Portrait of Fatawa Imam Al Muftin"
+                  width="1090"
+                  height="1443"
+                  fetchPriority="high"
+                  decoding="async"
                 />
-
-                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#120d1c] via-transparent to-purple-500/10" />
-
-                <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-black/20 p-4 backdrop-blur-xl">
-                  <p className="text-sm text-white/40">Currently focusing on</p>
-
-                  <p className="mt-1 font-display text-lg">
-                    Full Stack Development
-                  </p>
+                <div className="portrait-caption">
+                  <div><span>Based in</span><strong>Jabodetabek, Indonesia</strong></div>
+                  <div className="portrait-caption-mark" aria-hidden="true">✳</div>
                 </div>
               </div>
-            </div>
-
-            <div className="glass absolute -bottom-5 -left-5 hidden rounded-2xl px-5 py-4 sm:block">
-              <p className="text-xs text-white/40">Based in</p>
-
-              <p className="mt-1 text-sm">Jakarta, Indonesia 🇮🇩</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section id="about" className="section">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10">
-            <p className="text-xs tracking-[0.3em] text-purple-300/50">01</p>
-
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-              About Me
-            </h2>
-
-            <p className="mt-3 text-sm text-white/30">
-              A little story behind the developer.
-            </p>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="glass rounded-4xl p-7 lg:col-span-2 sm:p-10">
-              <p className="text-lg leading-8 text-white/70">
-                I'm a{" "}
-                <span className="text-purple-300">
-                  System Information graduate
-                </span>{" "}
-                and a developer who enjoys turning ideas into functional web
-                applications.
-              </p>
-
-              <p className="mt-5 leading-7 text-white/40">
-                My journey started with web development and gradually expanded
-                into backend development, databases, REST APIs and application
-                deployment.
-              </p>
-
-              <p className="mt-5 leading-7 text-white/40">
-                Right now, I'm focusing on becoming a better full stack
-                developer by building real projects and continuously learning
-                new things.
-              </p>
-            </div>
-
-            <div className="glass rounded-4xl p-7">
-              <p className="text-sm uppercase tracking-[0.2em] text-purple-300/60">
-                My Approach
-              </p>
-
-              <div className="mt-6 space-y-6">
-                <div>
-                  <p className="text-xs text-purple-300/40">01</p>
-
-                  <h3 className="mt-1">Keep it simple</h3>
-
-                  <p className="mt-1 text-sm leading-6 text-white/40">
-                    I prefer solutions that are easy to understand.
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-xs text-purple-300/40">02</p>
-
-                  <h3 className="mt-1">Keep learning</h3>
-
-                  <p className="mt-1 text-sm leading-6 text-white/40">
-                    Every project is an opportunity to learn something new.
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-xs text-purple-300/40">03</p>
-
-                  <h3 className="mt-1">Build real things</h3>
-
-                  <p className="mt-1 text-sm leading-6 text-white/40">
-                    I learn best by building real applications.
-                  </p>
-                </div>
+              <div className="floating-label">
+                <span className="floating-label-icon">{"</>"}</span>
+                <div><span>Currently focused on</span><strong>Backend engineering</strong></div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+          <div className="hero-bottom container"><span>Scroll to explore</span><span className="scroll-line" /><span>01 — 05</span></div>
+        </section>
 
-      {/* Skills */}
-      <section id="skills" className="section">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10">
-            <p className="text-xs tracking-[0.3em] text-purple-300/50">02</p>
-
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-              Tech Stack
-            </h2>
-
-            <p className="mt-3 text-sm text-white/30">
-              Technologies and tools that I use.
-            </p>
+        <section className="section container" id="about">
+          <SectionHeading
+            number="01"
+            eyebrow="A little about me"
+            title="Building with purpose."
+            description="A developer who enjoys understanding how things work behind the interface."
+          />
+          <div className="about-grid">
+            <div className="about-panel panel">
+              <p className="lead-copy">
+                I'm an Information Systems graduate who enjoys turning ideas into
+                useful web applications. My strongest interest is backend development:
+                building APIs, connecting databases, and implementing reliable application logic.
+              </p>
+              <p>
+                I work across Go, Node.js, and React, and enjoy bringing frontend and
+                backend pieces together. I learn by building projects, reviewing how
+                systems behave, and improving them one step at a time.
+              </p>
+              <p>
+                Alongside my hands-on stack, I'm independently studying TypeScript
+                and Python to keep expanding the tools I can use.
+              </p>
+            </div>
+            <aside className="approach-panel panel">
+              <span className="panel-kicker">HOW I APPROACH WORK</span>
+              <div className="approach-item"><span>01</span><div><strong>Understand the problem</strong><p>Clarify the user flow and expected behavior before building.</p></div></div>
+              <div className="approach-item"><span>02</span><div><strong>Build reliable foundations</strong><p>Pay attention to API contracts, data, validation, and access control.</p></div></div>
+              <div className="approach-item"><span>03</span><div><strong>Keep improving</strong><p>Test, learn from feedback, and make focused improvements.</p></div></div>
+            </aside>
           </div>
+        </section>
 
-          <div className="glass rounded-4xl p-7 sm:p-10">
-            <div className="flex flex-wrap gap-3">
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-white/10 bg-white/4 px-4 py-2 text-sm text-white/60 transition hover:border-purple-300/30 hover:bg-purple-500/10 hover:text-purple-200"
-                >
-                  {skill}
-                </span>
+        <section className="section section-muted" id="skills">
+          <div className="container">
+            <SectionHeading
+              number="02"
+              eyebrow="Tools of the trade"
+              title="Skills & technologies."
+              description="Technologies I've used in projects, training, and ongoing practice."
+            />
+            <div className="skill-grid">
+              {skillGroups.map((group, index) => (
+                <article className="skill-card panel" key={group.title}>
+                  <div className="skill-card-number">0{index + 1}</div>
+                  <h3>{group.title}</h3>
+                  <p>{group.description}</p>
+                  <div className="tag-list">{group.skills.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div>
+                </article>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section id="projects" className="section">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10">
-            <p className="text-xs tracking-[0.3em] text-purple-300/50">03</p>
-
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-              Featured Projects
-            </h2>
-
-            <p className="mt-3 text-sm text-white/30">
-              Some things I've built along the way.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            {projects.map((project, index) => (
-              <div
-                key={project.title}
-                className="glass group overflow-hidden rounded-4xl transition duration-500 hover:border-purple-300/20"
-              >
-                <div className="grid lg:grid-cols-2">
-                  {/* Project Image */}
-                  <div
-                    className={`relative min-h-25 overflow-hidden ${
-                      index % 2 === 1 ? "lg:order-2" : ""
-                    }`}
-                  >
-                    <img
-                      onClick={() => setSelectedImage(project.image)}
-                      src={project.image}
-                      alt={project.title}
-                      className="absolute inset-0 h-full w-full cursor-pointer object-cover opacity-50 transition duration-700 group-hover:scale-105 group-hover:opacity-70"
-                    />
-
-                    <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#15101e] via-transparent to-purple-500/10" />
-
-                    <div className="absolute left-6 top-6 rounded-full border border-white/10 bg-black/20 px-4 py-2 text-xs text-white/60 backdrop-blur-xl">
-                      Featured Project
-                    </div>
-                  </div>
-
-                  {/* Project Information */}
-                  <div
-                    className={`flex flex-col justify-center p-7 sm:p-10 ${
-                      index % 2 === 1 ? "lg:order-1" : ""
-                    }`}
-                  >
-                    <p className="text-sm text-purple-300/60">
-                      {project.tech.join(" • ")}
-                    </p>
-
-                    <h3 className="mt-2 font-display text-3xl sm:text-4xl">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-5 leading-7 text-white/40">
-                      {project.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-purple-300/10 bg-purple-500/10 px-3 py-2 text-xs text-purple-200/70"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="mt-8 flex gap-3">
-                      <a
-                        href= {project.git}
-                        target="blank"
-                        className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm text-white/60 transition hover:bg-white/10 hover:text-white"
-                      >
-                        GitHub ↗
-                      </a>
-
-                      <a
-                        href= "#"
-                        className="rounded-full bg-purple-500/20 px-5 py-2.5 text-sm text-purple-200 transition hover:bg-purple-500/30"
-                      >
-                        Live Demo ↗
-                      </a>
-                    </div>
-                  </div>
-                </div>
+            <div className="learning-panel panel">
+              <div>
+                <span className="panel-kicker">SELF-DIRECTED LEARNING</span>
+                <h3>Currently expanding my toolkit.</h3>
+                <p>These are active learning areas, separate from my established project stack.</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section id="experience" className="section">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10">
-            <p className="text-xs tracking-[0.3em] text-purple-300/50">04</p>
-
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">
-              Experience
-            </h2>
-
-            <p className="mt-3 text-sm text-white/30">
-              The path that brought me here.
-            </p>
-          </div>
-
-          <div className="glass rounded-4xl p-7 sm:p-10">
-            <div className="space-y-10">
-              {experiences.map((experience) => (
-                <div
-                  key={experience.year}
-                  className="grid gap-5 sm:grid-cols-[80px_1fr]"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-300/20 bg-purple-500/10 text-sm text-purple-200">
-                    {experience.year}
+              <div className="learning-list">
+                {learningSkills.map((skill) => (
+                  <div className="learning-item" key={skill.name}>
+                    <div className="learning-item-heading"><strong>{skill.name}</strong><span>{skill.level}</span></div>
+                    <p>{skill.detail}</p>
                   </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
+        <section className="section container" id="projects">
+          <SectionHeading
+            number="03"
+            eyebrow="Selected work"
+            title="Projects I've worked on."
+            description="A selection of learning, academic, and full-stack projects that demonstrate how I approach application development."
+          />
+          <div className="project-grid">{projects.map((project) => <ProjectCard project={project} key={project.title} />)}</div>
+        </section>
+
+        <section className="section section-muted" id="journey">
+          <div className="container">
+            <SectionHeading
+              number="04"
+              eyebrow="Learning journey"
+              title="Training & education."
+              description="The learning experiences that shaped my development foundation."
+            />
+            <div className="journey-grid">
+              <div className="timeline-panel panel">
+                <div className="timeline-entry">
+                  <span className="timeline-date">10 May – 2 November</span>
                   <div>
-                    <h3 className="font-display text-2xl">
-                      {experience.title}
-                    </h3>
-
-                    <p className="mt-1 text-sm text-purple-300/60">
-                      {experience.place}
+                    <h3>Full Stack Development Bootcamp</h3>
+                    <p className="timeline-place">Koda Tech Academy</p>
+                    <p>
+                      Practical training across React, Redux Toolkit, Tailwind CSS,
+                      Go/Gin, PostgreSQL, Node.js/Express, REST API development,
+                      Docker, Linux/WSL, and SSH. I also used AI coding agents as development support while reviewing and validating the implementation.
                     </p>
-
-                    <p className="mt-4 max-w-2xl leading-7 text-white/40">
-                      {experience.description}
-                    </p>
+                    <div className="tag-list"><span className="tag">Bootcamp</span><span className="tag">Project-based learning</span></div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="section">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* Education */}
-            <div className="glass h-fit rounded-4xl p-7 sm:p-9">
-              <p className="text-sm uppercase tracking-[0.2em] text-purple-300/60">
-                Education
-              </p>
-
-              <h3 className="mt-5 font-display text-3xl">
-                Universitas Batam
-              </h3>
-
-              <p className="mt-2 text-white/40">
-                S1 Sistem Informasi · 2021 — 2025
-              </p>
-
-              <div className="mt-6 inline-block rounded-full border border-purple-300/10 bg-purple-500/10 px-4 py-2 text-sm text-purple-200">
-                GPA 3.47 / 4.00
-              </div>
-            </div>
-
-            {/* Certifications */}
-            <div className="glass rounded-4xl p-7 sm:p-9">
-              <p className="text-sm uppercase tracking-[0.2em] text-purple-300/60">
-                Certifications
-              </p>
-
-              <div className="rounded-2xl border border-white/10 bg-white/3 p-4 mt-5">
-                <p>KODA Academy</p>
-
-                <p className="mt-1 text-sm text-white/40">
-                  FullStack Developer
-                </p>
-              </div>
-
-              <div className="mt-5 space-y-4">
-                <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
-                  <p>BNSP</p>
-
-                  <p className="mt-1 text-sm text-white/40">
-                   - Junior Web Programmer
-                  </p>
-
-                  <p className="mt-1 text-sm text-white/40">
-                   - Mobile Web with Flutter
-                  </p>
+                <div className="timeline-entry">
+                  <span className="timeline-date">Graduated 2025</span>
+                  <div>
+                    <h3>Bachelor's Degree in Information Systems</h3>
+                    <p className="timeline-place">Universitas Batam</p>
+                    <p>Graduated in 2025 with a GPA of 3.46 / 4.00 and completed the program on time.</p>
+                    <div className="tag-list"><span className="tag">GPA 3.46 / 4.00</span><span className="tag">Graduated on time</span></div>
+                  </div>
                 </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/3 p-4">
-                  <p>IBM / Hactiv8</p>
-
-                  <p className="mt-1 text-sm text-white/40">
-                    Software Development Training
-                  </p>
-                </div>
-
               </div>
+              <aside className="credentials-panel panel">
+                <span className="panel-kicker">HOW I WORK</span>
+                <div className="credential-item"><span className="credential-mark">PS</span><div><strong>Problem solving</strong><p>Break requirements into smaller steps and investigate issues systematically.</p></div></div>
+                <div className="credential-item"><span className="credential-mark">AD</span><div><strong>Adaptability</strong><p>Learn and apply new tools as project needs evolve.</p></div></div>
+                <div className="credential-item"><span className="credential-mark">TM</span><div><strong>Team collaboration</strong><p>Contribute to shared project work and coordinate implementation.</p></div></div>
+              </aside>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Contact */}
-      <section id="contact" className="section pb-10">
-        <div className="mx-auto max-w-6xl">
-          <div className="glass-strong relative overflow-hidden rounded-[2.5rem] p-8 text-center sm:p-14">
-            <div className="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-purple-500/20 blur-[80px]" />
-
-            <div className="relative">
-              <p className="text-sm uppercase tracking-[0.3em] text-purple-300/60">
-                Have a project in mind?
+        <section className="section contact-section" id="contact">
+          <div className="container">
+            <div className="contact-panel">
+              <div className="contact-orb" />
+              <span className="panel-kicker">05 / CONTACT</span>
+              <h2>Let's build something <span>meaningful.</span></h2>
+              <p>
+                I'm open to junior backend and full-stack opportunities, collaboration,
+                and conversations about building useful products.
               </p>
-
-              <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl sm:text-5xl">
-                Let's build something{" "}
-                <span className="text-purple-300">great</span> together.
-              </h2>
-
-              <p className="mx-auto mt-5 max-w-lg leading-7 text-white/40">
-                I'm always open to interesting projects, collaborations and
-                new opportunities.
-              </p>
-
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=fatawaimamalmuftin17@gmail.com&su=Hello%20Fatawa&body=Hi%20Fatawa,%20I%20would%20like%20to%20contact%20you."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-purple-500 px-6 py-3 font-medium transition hover:-translate-y-1 hover:bg-purple-400"
-                >
-                  Send Me an Email
-                </a>
-
-                <a
-                  href="https://github.com/fatawaimamalmuftin"
-                  target="_blank"
-                  className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-white/60 transition hover:bg-white/10 hover:text-white"
-                >
-                  GitHub ↗
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/fatawaimamalmuftin/"
-                  target="_blank"
-                  className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-white/60 transition hover:bg-white/10 hover:text-white"
-                >
-                  LinkedIn ↗
-                </a>
+              <div className="contact-actions">
+                <a className="button button-primary" href="mailto:fatawaimamalmuftin17@gmail.com?subject=Hello%20Fatawa">Email me <span aria-hidden="true">↗</span></a>
+                <a className="button button-secondary" href="https://github.com/fatawaimamalmuftin" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a className="button button-secondary" href="https://www.linkedin.com/in/fatawaimamalmuftin/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
             </div>
+            <footer className="site-footer">
+              <a className="brand brand-footer" href="#top" aria-label="Back to top">F<span>.</span></a>
+              <p>Designed and built by Fatawa Imam Al Muftin.</p>
+              <a href="#top">Back to top ↑</a>
+            </footer>
           </div>
-
-          <footer className="flex flex-col items-center justify-between gap-4 py-8 text-sm text-white/30 sm:flex-row">
-            <p>© {new Date().getFullYear()} Fatawa. All rights reserved.</p>
-
-            <button
-              onClick={() => goTo("home")}
-              className="transition hover:text-purple-300"
-            >
-              Back to top ↑
-            </button>
-          </footer>
-        </div>
-      </section>
-
-      {/* Image Modal */}
-      <ImageModal
-        image={selectedImage}
-        alt="Image Preview"
-        onClose={() => setSelectedImage(null)}
-      />
+        </section>
+      </main>
     </div>
   );
 }
