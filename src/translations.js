@@ -141,6 +141,7 @@ const en = {
   },
   projectData: {
     podlab: {
+      imageAlt: "PodLab live workspace dashboard showing wallet, container, payment, and AI marketplace modules",
       category: "Full-stack SaaS proof of concept",
       status: "Hosted proof of concept",
       description:
@@ -505,6 +506,7 @@ const id = {
   },
   projectData: {
     podlab: {
+      imageAlt: "Dasbor workspace PodLab yang menampilkan modul dompet, container, pembayaran, dan AI marketplace",
       category: "Proof of concept SaaS full-stack",
       status: "Proof of concept (dihosting)",
       description:

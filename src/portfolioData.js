@@ -3,6 +3,7 @@ import movieImage from "./assets/movie.webp";
 import lksaImage from "./assets/lksa.webp";
 import eventhubImage from "./assets/eventhub-demo.webp";
 import walletImage from "./assets/wallet-demo.webp";
+import podlabImage from "./assets/podlab-dashboard.webp";
 
 export const cvProfile = {
   email: "fatawaimamalmuftin17@gmail.com",
@@ -25,7 +26,8 @@ export const projects = [
       security: ["JWT", "Argon2id"],
       runtime: ["FakeRuntime", "Mock payment & AI providers"],
     },
-    visual: "podlab",
+    image: podlabImage,
+    imageDimensions: { width: 640, height: 353 },
     links: [
       { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/podlab-platform" },
       { labelKey: "hostedPreview", href: "https://podlab-platform.vercel.app" },

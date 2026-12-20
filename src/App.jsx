@@ -115,6 +115,7 @@ function ProjectCard({ project, content, t, onQuickView, isFeatured = false, vie
   const titleId = `project-title-${project.number}`;
   const cardClassName = [
     "project-card",
+    project.key === "podlab" ? "project-card--podlab" : "",
     isFeatured ? "is-featured" : "",
     viewMode === "list" ? "project-card--list" : "",
   ].filter(Boolean).join(" ");
@@ -126,8 +127,8 @@ function ProjectCard({ project, content, t, onQuickView, isFeatured = false, vie
           <img
             src={project.image}
             alt={content.imageAlt}
-            width="1536"
-            height="1024"
+            width={project.imageDimensions?.width || 1536}
+            height={project.imageDimensions?.height || 1024}
             loading="lazy"
             decoding="async"
           />
