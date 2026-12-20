@@ -11,7 +11,6 @@ import CodeSpotlight from "./components/CodeSpotlight";
 import ProjectWalkthrough from "./components/ProjectWalkthrough";
 import { caseStudyCopy, engineeringJournalCopy, recruiterModeCopy, skillMapCopy } from "./experienceData";
 import { codeSpotlightCopy, projectWalkthroughCopy } from "./labData";
-import PrintResume from "./components/PrintResume";
 import usePortfolioMotion from "./hooks/usePortfolioMotion";
 import {
   cvProfile,
@@ -25,6 +24,7 @@ import { translations } from "./translations";
 
 const LANGUAGE_STORAGE_KEY = "portfolio-language";
 const PROJECT_QUERY_PARAM = "project";
+const CV_PDF_URL = "/Fatawa-Imam-Al-Muftin-CV.pdf";
 const SECTION_IDS = ["about", "skills", "projects", "lab", "journal", "journey", "contact"];
 
 function findProjectByKey(key) {
@@ -485,7 +485,7 @@ function App() {
   });
 
   const handlePrintCv = () => {
-    window.print();
+    window.open(CV_PDF_URL, "_blank", "noopener,noreferrer");
   };
 
   const copyShareLink = async (url) => {
@@ -638,9 +638,9 @@ function App() {
     setRecruiterOpen(false);
     window.setTimeout(() => setCaseStudyProject(project), 0);
   };
-  const printFromRecruiter = () => {
+  const openCvFromRecruiter = () => {
+    window.open(CV_PDF_URL, "_blank", "noopener,noreferrer");
     setRecruiterOpen(false);
-    window.setTimeout(() => window.print(), 100);
   };
 
   return (
@@ -765,7 +765,7 @@ function App() {
                   onClick={handlePrintCv}
                   title={t.hero.printCvHint}
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 18v3h16v-3" /></svg>
                   {t.hero.printCv}
                 </button>
               </div>
@@ -1145,7 +1145,7 @@ function App() {
           profile={cvProfile}
           onClose={() => setRecruiterOpen(false)}
           onOpenCaseStudy={openRecruiterCaseStudy}
-          onPrint={printFromRecruiter}
+          onOpenCv={openCvFromRecruiter}
         />
       ) : null}
 
@@ -1167,7 +1167,6 @@ function App() {
         copyStatus={quickViewCopyStatus}
       />
 
-      <PrintResume t={t} />
 
       <button
         className={"back-to-top" + (showBackToTop ? " is-visible" : "")}

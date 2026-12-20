@@ -58,8 +58,8 @@ const en = {
     description:
       "I build web applications with a focus on practical backend systems, clear API design, and interfaces that are easy to use.",
     exploreProjects: "Explore projects",
-    printCv: "Print / Save CV as PDF",
-    printCvHint: "Opens your browser's print dialog",
+    printCv: "View / Download CV",
+    printCvHint: "Opens your original CV PDF in a new tab",
     getInTouch: "Get in touch",
     quickLinksLabel: "Quick portfolio shortcuts",
     paletteActionTitle: "Open command palette",
@@ -435,8 +435,8 @@ const id = {
     description:
       "Saya membangun aplikasi web dengan fokus pada sistem backend yang praktis, desain API yang jelas, dan antarmuka yang mudah digunakan.",
     exploreProjects: "Jelajahi proyek",
-    printCv: "Cetak / Simpan CV sebagai PDF",
-    printCvHint: "Membuka dialog cetak browser Anda",
+    printCv: "Lihat / Unduh CV",
+    printCvHint: "Membuka PDF CV asli di tab baru",
     getInTouch: "Hubungi saya",
     quickLinksLabel: "Pintasan portofolio",
     paletteActionTitle: "Buka palet perintah",

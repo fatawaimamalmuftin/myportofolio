@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useDialogAccessibility } from "../hooks/useDialogAccessibility";
 
-function RecruiterOverview({ copy, projects, contentByKey, profile, onClose, onOpenCaseStudy, onPrint }) {
+function RecruiterOverview({ copy, projects, contentByKey, profile, onClose, onOpenCaseStudy, onOpenCv }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
 
@@ -77,7 +77,7 @@ function RecruiterOverview({ copy, projects, contentByKey, profile, onClose, onO
 
         <footer className="recruiter-footer">
           <div>
-            <button type="button" className="button button-primary" onClick={onPrint}>{copy.cv}</button>
+            <button type="button" className="button button-primary" onClick={onOpenCv}>{copy.cv}</button>
             <a className="button button-secondary" href={"mailto:" + profile.email}>{copy.contact}</a>
           </div>
           <a className="recruiter-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
