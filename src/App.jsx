@@ -1,126 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import profileImage from "./assets/profile.webp";
-import lksaImage from "./assets/lksa.webp";
-import movieImage from "./assets/movie.webp";
-import aiImage from "./assets/chatbot.webp";
 import CommandPalette from "./components/CommandPalette";
 import ProjectQuickView from "./components/ProjectQuickView";
+import PrintResume from "./components/PrintResume";
+import {
+  cvProfile,
+  getProjectCopy,
+  learningSkills,
+  projectFilters,
+  projects,
+  skillGroups,
+} from "./portfolioData";
 import { translations } from "./translations";
 
 const LANGUAGE_STORAGE_KEY = "portfolio-language";
 const SECTION_IDS = ["about", "skills", "projects", "journey", "contact"];
-
-const projects = [
-  {
-    number: "01",
-    key: "podlab",
-    title: "PodLab",
-    filterCategory: "full-stack",
-    technologies: ["React", "TypeScript", "Go", "Gin", "PostgreSQL", "JWT", "Argon2id", "OpenAPI"],
-    visual: "podlab",
-    links: [
-      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/podlab-platform" },
-      { labelKey: "hostedPreview", href: "https://podlab-platform.vercel.app" },
-    ],
-  },
-  {
-    number: "02",
-    key: "eventhub",
-    title: "EventHub",
-    filterCategory: "full-stack",
-    technologies: ["React 19", "Redux Toolkit", "Tailwind CSS", "Go", "Gin", "PostgreSQL", "Redis", "Swagger"],
-    visual: "eventhub",
-    links: [
-      { labelKey: "combinedRepo", href: "https://github.com/fatawaimamalmuftin/EventhHub-Apps" },
-      { labelKey: "frontend", href: "https://github.com/fatawaimamalmuftin/eventhub" },
-      { labelKey: "backend", href: "https://github.com/fatawaimamalmuftin/eventhub-be" },
-      { labelKey: "frontendPreview", href: "https://eventhub-vert-beta.vercel.app" },
-    ],
-  },
-  {
-    number: "03",
-    key: "wallet",
-    title: "E-Wallet",
-    filterCategory: "full-stack",
-    technologies: ["React", "Vite", "Go", "Gin", "PostgreSQL", "Redis", "JWT", "Xendit"],
-    visual: "wallet",
-    links: [
-      { labelKey: "frontendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_frontend" },
-      { labelKey: "backendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_backend" },
-    ],
-  },
-  {
-    number: "04",
-    key: "shortlink",
-    title: "ShortLink API",
-    filterCategory: "backend",
-    technologies: ["Go", "Gin", "PostgreSQL", "Redis", "JWT", "Argon2id", "Docker Compose"],
-    visual: "shortlink",
-    links: [
-      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/be-short-link" },
-    ],
-  },
-  {
-    number: "05",
-    key: "aiNews",
-    title: "AI News Summarizer",
-    filterCategory: "ai",
-    technologies: ["PHP 8.2", "IBM Granite", "Replicate API", "HTML", "JavaScript"],
-    image: aiImage,
-    links: [
-      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/ai-news-summarizer" },
-    ],
-  },
-  {
-    number: "06",
-    key: "movieCatalog",
-    title: "MovieCatalog",
-    filterCategory: "frontend",
-    technologies: ["HTML", "JavaScript", "Tailwind CSS", "Axios", "TMDB API"],
-    image: movieImage,
-    links: [],
-  },
-  {
-    number: "07",
-    key: "lksa",
-    title: "LKSA Information System",
-    filterCategory: "academic",
-    technologies: ["PHP", "CodeIgniter 3", "MySQL", "Bootstrap"],
-    image: lksaImage,
-    links: [],
-  },
-];
-
-const projectFilters = ["all", "full-stack", "backend", "ai", "frontend", "academic"];
-
-const skillGroups = [
-  {
-    key: "frontend",
-    skills: ["JavaScript", "React", "Redux Toolkit", "React Router", "Tailwind CSS", "HTML", "CSS"],
-  },
-  {
-    key: "backend",
-    skills: ["Go", "Gin", "Node.js", "Express", "PHP", "CodeIgniter 3", "REST APIs", "JWT"],
-  },
-  {
-    key: "data",
-    skills: ["PostgreSQL", "MySQL", "Redis", "Docker", "Linux", "Git", "GitHub", "Swagger / OpenAPI"],
-  },
-  {
-    key: "quality",
-    skills: ["API Testing", "Jest Fundamentals", "Unit Testing", "CI/CD Fundamentals", "Argon2id"],
-  },
-];
-
-const learningSkills = ["TypeScript", "Python"];
-
-function getProjectCopy(t, project) {
-  const data = t.projectData[project.key];
-  return {
-    ...data,
-    links: project.links.map((link) => ({ ...link, label: data.links[link.labelKey] })),
-  };
-}
 
 function ProjectVisual({ variant, t }) {
   const item = t.projectData?.[variant]?.visual;
@@ -256,6 +150,7 @@ function App() {
   const [projectFilter, setProjectFilter] = useState("all");
   const [projectSearch, setProjectSearch] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
+  const [shareStatus, setShareStatus] = useState("idle");
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickViewProject, setQuickViewProject] = useState(null);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -442,6 +337,12 @@ function App() {
     return () => window.clearTimeout(timeoutId);
   }, [emailCopied]);
 
+  useEffect(() => {
+    if (shareStatus !== "copied" && shareStatus !== "shared") return undefined;
+    const timeoutId = window.setTimeout(() => setShareStatus("idle"), 2400);
+    return () => window.clearTimeout(timeoutId);
+  }, [shareStatus]);
+
   const filteredProjects = projects.filter((project) => {
     const matchesFilter = projectFilter === "all" || project.filterCategory === projectFilter;
     const content = getProjectCopy(t, project);
@@ -459,8 +360,61 @@ function App() {
     return matchesFilter && searchText.includes(projectSearch.trim().toLowerCase());
   });
 
+  const handlePrintCv = () => {
+    window.print();
+  };
+
+  const copyShareLink = async (url) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        return true;
+      }
+    } catch {
+      // Fall back to a hidden textarea when clipboard access is blocked.
+    }
+
+    try {
+      const shareInput = document.createElement("textarea");
+      shareInput.value = url;
+      shareInput.setAttribute("readonly", "");
+      shareInput.style.position = "fixed";
+      shareInput.style.opacity = "0";
+      document.body.appendChild(shareInput);
+      shareInput.select();
+      const copied = document.execCommand("copy");
+      shareInput.remove();
+      return copied;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleSharePortfolio = async () => {
+    const shareUrl = cvProfile.website;
+    const shareTitle = t.meta.title;
+    const shareText = t.hero.description;
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        setShareStatus("shared");
+        return;
+      } catch (error) {
+        if (error?.name === "AbortError") {
+          setShareStatus("idle");
+          return;
+        }
+        // Native share is unavailable or failed; fall back to copying the link.
+      }
+    }
+
+    const copied = await copyShareLink(shareUrl);
+    setShareStatus(copied ? "copied" : "failed");
+  };
+
   const handleCopyEmail = async () => {
-    const email = "fatawaimamalmuftin17@gmail.com";
+    const email = cvProfile.email;
 
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
@@ -471,18 +425,7 @@ function App() {
       // Fall back for browsers that block clipboard access.
     }
 
-    const emailInput = document.createElement("textarea");
-    emailInput.value = email;
-    emailInput.setAttribute("readonly", "");
-    emailInput.style.position = "fixed";
-    emailInput.style.opacity = "0";
-    document.body.appendChild(emailInput);
-    emailInput.select();
-
-    const copied = document.execCommand("copy");
-    emailInput.remove();
-
-    if (copied) {
+    if (await copyShareLink(email)) {
       setEmailCopied(true);
     } else {
       window.location.href = `mailto:${email}`;
@@ -636,6 +579,15 @@ function App() {
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">{t.hero.exploreProjects} <span aria-hidden="true">↘</span></a>
                 <a className="button button-secondary" href="#contact">{t.hero.getInTouch} <span aria-hidden="true">↗</span></a>
+                <button
+                  className="button button-secondary button-print-cv"
+                  type="button"
+                  onClick={handlePrintCv}
+                  title={t.hero.printCvHint}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" /></svg>
+                  {t.hero.printCv}
+                </button>
               </div>
               <div className="hero-quick-links" aria-label={t.hero.quickLinksLabel}>
                 <button className="hero-quick-link" type="button" onClick={() => setCommandOpen(true)}>
@@ -864,13 +816,35 @@ function App() {
               <h2>{t.contact.titleLead} <span>{t.contact.titleAccent}</span></h2>
               <p>{t.contact.description}</p>
               <div className="contact-actions">
-                <a className="button button-primary" href="mailto:fatawaimamalmuftin17@gmail.com?subject=Hello%20Fatawa">{t.contact.emailMe} <span aria-hidden="true">↗</span></a>
+                <a className="button button-primary" href={`mailto:${cvProfile.email}?subject=Hello%20Fatawa`}>{t.contact.emailMe} <span aria-hidden="true">↗</span></a>
                 <button className="button button-secondary copy-email-button" type="button" onClick={handleCopyEmail}>
                   {emailCopied ? t.contact.emailCopied : t.contact.copyEmail}
                 </button>
-                <a className="button button-secondary" href="https://github.com/fatawaimamalmuftin" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                <a className="button button-secondary" href="https://www.linkedin.com/in/fatawaimamalmuftin/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a className="button button-secondary" href={cvProfile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a className="button button-secondary" href={cvProfile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                <button
+                  className={"button button-secondary share-portfolio-button" + (shareStatus === "copied" || shareStatus === "shared" ? " is-confirmed" : "")}
+                  type="button"
+                  onClick={handleSharePortfolio}
+                  aria-label={t.contact.sharePortfolioLabel}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" /></svg>
+                  {shareStatus === "copied" ? t.contact.shareCopied : shareStatus === "shared" ? t.contact.shareShared : t.contact.sharePortfolio}
+                </button>
               </div>
+              <p
+                className={"share-status" + (shareStatus === "failed" ? " is-error" : "")}
+                role="status"
+                aria-live="polite"
+              >
+                {shareStatus === "copied"
+                  ? t.contact.shareCopied
+                  : shareStatus === "shared"
+                    ? t.contact.shareShared
+                    : shareStatus === "failed"
+                      ? t.contact.shareFailed
+                      : ""}
+              </p>
             </div>
             <footer className="site-footer">
               <a className="brand brand-footer" href="#top" aria-label={t.contact.backToTop}>F<span>.</span></a>
@@ -894,6 +868,8 @@ function App() {
         copy={t.quickView}
         onClose={() => setQuickViewProject(null)}
       />
+
+      <PrintResume t={t} />
 
       <button
         className={"back-to-top" + (showBackToTop ? " is-visible" : "")}

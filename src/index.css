@@ -185,6 +185,7 @@ img { display: block; max-width: 100%; }
   transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 .button:hover { transform: translateY(-2px); }
+.button svg { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .button-primary {
   border-color: rgba(211,190,255,.4); color: #150d25;
   background: linear-gradient(110deg,#d9c4ff,#b58af0); box-shadow: 0 12px 30px rgba(139,92,246,.22);
@@ -192,6 +193,12 @@ img { display: block; max-width: 100%; }
 .button-primary:hover { background: linear-gradient(110deg,#e8dcff,#c59af9); }
 .button-secondary { border-color: rgba(255,255,255,.13); color: #e6e0ef; background: rgba(255,255,255,.045); }
 .button-secondary:hover { border-color: rgba(195,170,255,.4); background: rgba(160,125,224,.12); }
+.share-portfolio-button.is-confirmed { border-color: rgba(155, 230, 190, .5); color: #c9f5de; background: rgba(73, 170, 120, .16); }
+.share-status { min-height: 22px; margin: 14px 0 0; color: #a9e2c2; font-size: .78rem; line-height: 1.5; }
+.share-status.is-error { color: #ffc2c2; }
+.site-shell[data-theme="light"] .share-portfolio-button.is-confirmed { border-color: rgba(43, 138, 92, .45); color: #1d6343; background: rgba(71, 168, 117, .12); }
+.site-shell[data-theme="light"] .share-status { color: #1d6343; }
+.site-shell[data-theme="light"] .share-status.is-error { color: #a02c2c; }
 .hero-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 42px; color: #81798e; font-size: .84rem; }
 .hero-stack i { width: 4px; height: 4px; border-radius: 50%; background: #9b82c4; }
 .hero-quick-links {
@@ -854,4 +861,121 @@ html[data-theme="light"] body {
     transform: none;
     transition: none;
   }
+}
+
+/* Dedicated print-only resume view: hidden on screen, visible only when printing. */
+.print-resume { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    min-height: 0;
+    height: auto;
+    overflow: visible !important;
+  }
+  body { margin: 0 !important; }
+
+  /* Hide the interactive website; show only the print resume. */
+  .site-shell > * { display: none !important; }
+  .site-shell { min-height: 0; overflow: visible; color: #111; }
+  .print-resume { display: block !important; }
+
+  .print-resume {
+    max-width: 180mm;
+    margin: 0 auto;
+    color: #111;
+    background: #fff;
+    font-family: "DM Sans", Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-resume a { color: #111; text-decoration: underline; text-underline-offset: 2px; }
+  .print-resume h1, .print-resume h2, .print-resume h3 {
+    margin: 0;
+    font-family: "Space Grotesk", "DM Sans", Arial, sans-serif;
+    color: #000;
+  }
+
+  .print-cv-header {
+    padding-bottom: 8pt;
+    margin-bottom: 10pt;
+    border-bottom: 1.5pt solid #111;
+  }
+  .print-cv-header h1 { font-size: 22pt; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; }
+  .print-cv-role { margin: 4pt 0 0; font-size: 11pt; font-weight: 600; color: #222; }
+  .print-cv-availability { margin: 2pt 0 0; font-size: 8.5pt; color: #444; }
+  .print-cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2pt 14pt;
+    padding: 0;
+    margin: 7pt 0 0;
+    list-style: none;
+    font-size: 9pt;
+    color: #222;
+  }
+  .print-cv-contact span { font-weight: 600; color: #000; }
+
+  .print-cv-section { margin-top: 11pt; }
+  .print-cv-section > h2 {
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+    border-bottom: .75pt solid #999;
+    font-size: 11.5pt;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .print-cv-section > p { margin: 0 0 5pt; }
+
+  .print-cv-skills { display: grid; gap: 3pt; margin: 0; }
+  .print-cv-skills > div { display: grid; grid-template-columns: 34mm 1fr; gap: 8pt; }
+  .print-cv-skills dt { font-weight: 700; color: #000; }
+  .print-cv-skills dd { margin: 0; }
+  .print-cv-learning {
+    margin: 7pt 0 0;
+    padding: 5pt 7pt;
+    border-left: 2pt solid #111;
+    background: #f3f3f3;
+    font-size: 9pt;
+  }
+
+  .print-cv-projects { display: grid; gap: 8pt; }
+  .print-cv-project {
+    padding: 6pt 7pt;
+    border: .75pt solid #cfcfcf;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-cv-project-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2pt 12pt; margin-bottom: 3pt; }
+  .print-cv-project-head h3 { font-size: 11pt; font-weight: 700; }
+  .print-cv-project-head p { margin: 0; font-size: 8.5pt; font-weight: 600; color: #333; }
+  .print-cv-project > p { margin: 0 0 3pt; }
+  .print-cv-note {
+    padding-left: 6pt;
+    border-left: 1.5pt solid #111;
+    font-size: 8.5pt;
+    font-style: italic;
+    color: #222;
+  }
+  .print-cv-tech, .print-cv-links { font-size: 8.5pt; }
+  .print-cv-links { word-break: break-word; }
+
+  .print-cv-education { display: grid; gap: 7pt; }
+  .print-cv-education article { padding: 6pt 7pt; border: .75pt solid #cfcfcf; break-inside: avoid; page-break-inside: avoid; }
+  .print-cv-edu-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2pt 12pt; }
+  .print-cv-edu-head h3 { font-size: 10.5pt; font-weight: 700; }
+  .print-cv-edu-head span { font-size: 8.5pt; font-weight: 600; color: #333; }
+  .print-cv-edu-place { margin: 2pt 0 3pt; font-weight: 700; }
+  .print-cv-education p { margin: 0 0 3pt; }
+  .print-cv-edu-tags { font-size: 8.5pt; }
+
+  .print-resume section { break-inside: auto; page-break-inside: auto; }
+  .print-cv-section > h2 { break-after: avoid; page-break-after: avoid; }
+  .print-cv-project-head, .print-cv-edu-head { break-after: avoid; page-break-after: avoid; }
 }

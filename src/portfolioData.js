@@ -1,0 +1,122 @@
+import aiImage from "./assets/chatbot.webp";
+import movieImage from "./assets/movie.webp";
+import lksaImage from "./assets/lksa.webp";
+
+export const cvProfile = {
+  email: "fatawaimamalmuftin17@gmail.com",
+  github: "https://github.com/fatawaimamalmuftin",
+  linkedin: "https://www.linkedin.com/in/fatawaimamalmuftin/",
+  website: "https://www.portofolio-fatawaimamalmuftin.my.id/",
+};
+
+export const projects = [
+  {
+    number: "01",
+    key: "podlab",
+    title: "PodLab",
+    filterCategory: "full-stack",
+    technologies: ["React", "TypeScript", "Go", "Gin", "PostgreSQL", "JWT", "Argon2id", "OpenAPI"],
+    visual: "podlab",
+    links: [
+      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/podlab-platform" },
+      { labelKey: "hostedPreview", href: "https://podlab-platform.vercel.app" },
+    ],
+  },
+  {
+    number: "02",
+    key: "eventhub",
+    title: "EventHub",
+    filterCategory: "full-stack",
+    technologies: ["React 19", "Redux Toolkit", "Tailwind CSS", "Go", "Gin", "PostgreSQL", "Redis", "Swagger"],
+    visual: "eventhub",
+    links: [
+      { labelKey: "combinedRepo", href: "https://github.com/fatawaimamalmuftin/EventhHub-Apps" },
+      { labelKey: "frontend", href: "https://github.com/fatawaimamalmuftin/eventhub" },
+      { labelKey: "backend", href: "https://github.com/fatawaimamalmuftin/eventhub-be" },
+      { labelKey: "frontendPreview", href: "https://eventhub-vert-beta.vercel.app" },
+    ],
+  },
+  {
+    number: "03",
+    key: "wallet",
+    title: "E-Wallet",
+    filterCategory: "full-stack",
+    technologies: ["React", "Vite", "Go", "Gin", "PostgreSQL", "Redis", "JWT", "Xendit"],
+    visual: "wallet",
+    links: [
+      { labelKey: "frontendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_frontend" },
+      { labelKey: "backendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_backend" },
+    ],
+  },
+  {
+    number: "04",
+    key: "shortlink",
+    title: "ShortLink API",
+    filterCategory: "backend",
+    technologies: ["Go", "Gin", "PostgreSQL", "Redis", "JWT", "Argon2id", "Docker Compose"],
+    visual: "shortlink",
+    links: [
+      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/be-short-link" },
+    ],
+  },
+  {
+    number: "05",
+    key: "aiNews",
+    title: "AI News Summarizer",
+    filterCategory: "ai",
+    technologies: ["PHP 8.2", "IBM Granite", "Replicate API", "HTML", "JavaScript"],
+    image: aiImage,
+    links: [
+      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/ai-news-summarizer" },
+    ],
+  },
+  {
+    number: "06",
+    key: "movieCatalog",
+    title: "MovieCatalog",
+    filterCategory: "frontend",
+    technologies: ["HTML", "JavaScript", "Tailwind CSS", "Axios", "TMDB API"],
+    image: movieImage,
+    links: [],
+  },
+  {
+    number: "07",
+    key: "lksa",
+    title: "LKSA Information System",
+    filterCategory: "academic",
+    technologies: ["PHP", "CodeIgniter 3", "MySQL", "Bootstrap"],
+    image: lksaImage,
+    links: [],
+  },
+];
+
+export const projectFilters = ["all", "full-stack", "backend", "ai", "frontend", "academic"];
+
+export const skillGroups = [
+  {
+    key: "frontend",
+    skills: ["JavaScript", "React", "Redux Toolkit", "React Router", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    key: "backend",
+    skills: ["Go", "Gin", "Node.js", "Express", "PHP", "CodeIgniter 3", "REST APIs", "JWT"],
+  },
+  {
+    key: "data",
+    skills: ["PostgreSQL", "MySQL", "Redis", "Docker", "Linux", "Git", "GitHub", "Swagger / OpenAPI"],
+  },
+  {
+    key: "quality",
+    skills: ["API Testing", "Jest Fundamentals", "Unit Testing", "CI/CD Fundamentals", "Argon2id"],
+  },
+];
+
+export const learningSkills = ["TypeScript", "Python"];
+
+export function getProjectCopy(t, project) {
+  const data = t.projectData[project.key];
+  return {
+    ...data,
+    links: project.links.map((link) => ({ ...link, label: data.links[link.labelKey] })),
+  };
+}
