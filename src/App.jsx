@@ -109,11 +109,16 @@ function ExternalLinks({ links }) {
   );
 }
 
-function ProjectCard({ project, content, t, onQuickView }) {
+function ProjectCard({ project, content, t, onQuickView, isFeatured = false, viewMode = "grid" }) {
   const titleId = `project-title-${project.number}`;
+  const cardClassName = [
+    "project-card",
+    isFeatured ? "is-featured" : "",
+    viewMode === "list" ? "project-card--list" : "",
+  ].filter(Boolean).join(" ");
 
   return (
-    <article className="project-card" data-reveal aria-labelledby={titleId}>
+    <article className={cardClassName} data-reveal aria-labelledby={titleId}>
       <div className="project-media">
         {project.image ? (
           <img
@@ -127,7 +132,10 @@ function ProjectCard({ project, content, t, onQuickView }) {
         ) : (
           <ProjectVisual variant={project.visual} t={t} />
         )}
-        <span className="project-status">{content.status}</span>
+        <div className="project-media-badges">
+          <span className="project-status">{content.status}</span>
+          {isFeatured ? <span className="project-featured-badge">{t.projects.featuredBadge}</span> : null}
+        </div>
       </div>
 
       <div className="project-body">
@@ -179,6 +187,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState("all");
   const [projectSearch, setProjectSearch] = useState("");
+  const [projectView, setProjectView] = useState("grid");
   const [emailCopied, setEmailCopied] = useState(false);
   const [shareStatus, setShareStatus] = useState("idle");
   const [commandOpen, setCommandOpen] = useState(false);
@@ -828,11 +837,37 @@ function App() {
               ) : null}
             </div>
           </div>
-          <div className="project-results" aria-live="polite">
-            {t.projects.resultsPrefix} <strong>{filteredProjects.length}</strong> {t.projects.resultsMiddle} {projects.length} {t.projects.resultsSuffix}
+          <div className="project-results-row">
+            <div className="project-results" aria-live="polite">
+              {t.projects.resultsPrefix} <strong>{filteredProjects.length}</strong> {t.projects.resultsMiddle} {projects.length} {t.projects.resultsSuffix}
+            </div>
+            <div className="project-view-toggle" role="group" aria-label={t.projects.viewLabel}>
+              <button
+                className={"view-toggle-button" + (projectView === "grid" ? " is-active" : "")}
+                type="button"
+                aria-pressed={projectView === "grid"}
+                aria-label={t.projects.gridView}
+                title={t.projects.gridView}
+                onClick={() => setProjectView("grid")}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6" /></svg>
+                <span>{t.projects.gridView}</span>
+              </button>
+              <button
+                className={"view-toggle-button" + (projectView === "list" ? " is-active" : "")}
+                type="button"
+                aria-pressed={projectView === "list"}
+                aria-label={t.projects.listView}
+                title={t.projects.listView}
+                onClick={() => setProjectView("list")}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="3.5" cy="6" r="1.2" /><circle cx="3.5" cy="12" r="1.2" /><circle cx="3.5" cy="18" r="1.2" /></svg>
+                <span>{t.projects.listView}</span>
+              </button>
+            </div>
           </div>
           {filteredProjects.length > 0 ? (
-            <div className="project-grid">
+            <div className={"project-grid" + (projectView === "list" ? " project-grid--list" : "")}>
               {filteredProjects.map((project) => (
                 <ProjectCard
                   project={project}
@@ -840,6 +875,8 @@ function App() {
                   t={t}
                   key={project.key}
                   onQuickView={openQuickView}
+                  isFeatured={project.key === "podlab"}
+                  viewMode={projectView}
                 />
               ))}
             </div>
