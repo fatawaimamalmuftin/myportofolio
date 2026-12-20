@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import profileImage from "./assets/profile.webp";
 import lksaImage from "./assets/lksa.webp";
 import movieImage from "./assets/movie.webp";
 import aiImage from "./assets/chatbot.webp";
+import CommandPalette from "./components/CommandPalette";
+import ProjectQuickView from "./components/ProjectQuickView";
 
 const projects = [
   {
@@ -268,9 +270,11 @@ function ExternalLinks({ links }) {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, onQuickView }) {
+  const titleId = `project-title-${project.number}`;
+
   return (
-    <article className="project-card" data-reveal>
+    <article className="project-card" data-reveal aria-labelledby={titleId}>
       <div className="project-media">
         {project.image ? (
           <img
@@ -291,8 +295,16 @@ function ProjectCard({ project }) {
         <div className="project-meta">
           <span>{project.number}</span><span>{project.category}</span>
         </div>
-        <h3>{project.title}</h3>
+        <h3 id={titleId}>{project.title}</h3>
         <p className="project-description">{project.description}</p>
+        <button
+          className="project-quickview-button"
+          type="button"
+          onClick={() => onQuickView(project)}
+          aria-haspopup="dialog"
+        >
+          Quick view <span aria-hidden="true">↗</span>
+        </button>
         <ul className="project-highlights">
           {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
         </ul>
@@ -321,6 +333,11 @@ function App() {
   const [projectFilter, setProjectFilter] = useState("all");
   const [projectSearch, setProjectSearch] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [quickViewProject, setQuickViewProject] = useState(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const searchInputRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     try {
       return window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
@@ -330,6 +347,8 @@ function App() {
   });
   const closeMenu = () => setMenuOpen(false);
 
+  const toggleTheme = () => setTheme((current) => (current === "dark" ? "light" : "dark"));
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
@@ -338,6 +357,46 @@ function App() {
       // The selected theme still works when browser storage is unavailable.
     }
   }, [theme]);
+
+  useEffect(() => {
+    let frameId = 0;
+
+    const updateScrollState = () => {
+      frameId = 0;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollHeight)) : 0;
+      setScrollProgress(progress);
+      setShowBackToTop(scrollTop > 520);
+    };
+
+    const requestUpdate = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+
+    return () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll("[data-reveal]");
@@ -407,8 +466,35 @@ function App() {
     }
   };
 
+  const goToSection = (sectionId) => {
+    setCommandOpen(false);
+    const target = document.getElementById(sectionId);
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const focusProjectSearch = () => {
+    setCommandOpen(false);
+    window.setTimeout(() => {
+      searchInputRef.current?.focus();
+      searchInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 0);
+  };
+
+  const commandActions = [
+    { id: "about", label: "About", description: "Background, approach, and learning", onSelect: () => goToSection("about") },
+    { id: "skills", label: "Skills", description: "Tools, stack, and learning areas", onSelect: () => goToSection("skills") },
+    { id: "projects", label: "Projects", description: "Browse selected project work", onSelect: () => goToSection("projects") },
+    { id: "journey", label: "Journey", description: "Training and education timeline", onSelect: () => goToSection("journey") },
+    { id: "contact", label: "Contact", description: "Email, GitHub, and LinkedIn", onSelect: () => goToSection("contact") },
+    { id: "theme", label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode", description: "Toggle the portfolio theme", onSelect: () => { toggleTheme(); setCommandOpen(false); } },
+    { id: "search", label: "Focus project search", description: "Jump to project filtering and search", onSelect: focusProjectSearch },
+  ];
+
   return (
     <div className="site-shell" data-theme={theme} id="top">
+      <div className="reading-progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${scrollProgress})` }} />
+      </div>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <nav className="nav container" aria-label="Main navigation">
@@ -420,30 +506,44 @@ function App() {
             <a href="#journey" onClick={closeMenu}>Journey</a>
             <a className="nav-contact" href="#contact" onClick={closeMenu}>Contact <span aria-hidden="true">↗</span></a>
           </div>
-          <button
-            className="theme-toggle"
-            type="button"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            aria-pressed={theme === "light"}
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
-          >
-            {theme === "dark" ? (
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
-            ) : (
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z" /></svg>
-            )}
-          </button>
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="primary-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span /><span />
-          </button>
+          <div className="nav-tools">
+            <button
+              className="command-trigger"
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              aria-haspopup="dialog"
+              aria-label="Open command palette"
+              title="Open command palette (Ctrl/Cmd+K)"
+            >
+              <span className="command-trigger-icon" aria-hidden="true">⌘</span>
+              <span className="command-trigger-label">Quick jump</span>
+              <kbd>Ctrl/⌘ K</kbd>
+            </button>
+            <button
+              className="theme-toggle"
+              type="button"
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={theme === "light"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z" /></svg>
+              )}
+            </button>
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="primary-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span /><span />
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -464,6 +564,16 @@ function App() {
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
                 <a className="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+              </div>
+              <div className="hero-quick-links" aria-label="Quick portfolio shortcuts">
+                <button className="hero-quick-link" type="button" onClick={() => setCommandOpen(true)}>
+                  <span className="hero-quick-link-icon" aria-hidden="true">⌘</span>
+                  <span><strong>Open command palette</strong><small>Jump to any section or toggle theme</small></span>
+                </button>
+                <a className="hero-quick-link" href="#journey">
+                  <span className="hero-quick-link-icon" aria-hidden="true">↘</span>
+                  <span><strong>Training &amp; education</strong><small>Bootcamp and degree timeline</small></span>
+                </a>
               </div>
               <div className="hero-stack">
                 <span>Go</span><i /><span>React</span><i /><span>PostgreSQL</span><i /><span>Node.js</span>
@@ -594,6 +704,7 @@ function App() {
             <div className="project-search">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
               <input
+                ref={searchInputRef}
                 type="search"
                 value={projectSearch}
                 onChange={(event) => setProjectSearch(event.target.value)}
@@ -610,7 +721,9 @@ function App() {
           </div>
           {filteredProjects.length > 0 ? (
             <div className="project-grid">
-              {filteredProjects.map((project) => <ProjectCard project={project} key={project.title} />)}
+              {filteredProjects.map((project) => (
+                <ProjectCard project={project} key={project.title} onQuickView={setQuickViewProject} />
+              ))}
             </div>
           ) : (
             <div className="project-empty panel">
@@ -692,6 +805,28 @@ function App() {
           </div>
         </section>
       </main>
+
+      <CommandPalette
+        isOpen={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        actions={commandActions}
+      />
+
+      <ProjectQuickView
+        project={quickViewProject}
+        onClose={() => setQuickViewProject(null)}
+      />
+
+      <button
+        className={"back-to-top" + (showBackToTop ? " is-visible" : "")}
+        type="button"
+        aria-label="Back to top"
+        aria-hidden={!showBackToTop}
+        tabIndex={showBackToTop ? 0 : -1}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        ↑
+      </button>
     </div>
   );
 }
