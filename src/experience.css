@@ -847,3 +847,78 @@
   .skill-map-filters button, .skill-map-nodes button, .skill-map-project-list button,
   .engineering-journal-card, .engineering-journal-projects button { transition: none; }
 }
+
+/* Searchable, keyboard-first command palette. */
+.command-search {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+.command-search-label {
+  color: #b7a7ca;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.command-search-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid rgba(205, 183, 239, .22);
+  border-radius: 13px;
+  color: #f5effe;
+  background: rgba(10, 7, 17, .66);
+  font: inherit;
+  font-size: .88rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.command-search-input::placeholder { color: #8f849e; opacity: 1; }
+.command-search-input:focus {
+  border-color: rgba(196, 164, 247, .72);
+  background: rgba(10, 7, 17, .88);
+  box-shadow: 0 0 0 3px rgba(171, 130, 229, .15);
+}
+.command-list { margin-top: 14px; }
+.command-item.is-active {
+  border-color: rgba(196, 164, 247, .5);
+  background: rgba(145, 106, 203, .16);
+  box-shadow: inset 2px 0 rgba(202, 174, 248, .78);
+}
+.command-empty {
+  margin: 0;
+  padding: 22px 14px;
+  border: 1px dashed rgba(205, 183, 239, .2);
+  border-radius: 14px;
+  color: #b5a9c4;
+  font-size: .82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.site-shell[data-theme="light"] .command-search-label { color: #6b5b7c; }
+.site-shell[data-theme="light"] .command-search-input {
+  border-color: #d9cce8;
+  color: #2d2338;
+  background: #fff;
+}
+.site-shell[data-theme="light"] .command-search-input::placeholder { color: #82748f; }
+.site-shell[data-theme="light"] .command-search-input:focus {
+  border-color: #9d78c9;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(145, 108, 190, .14);
+}
+.site-shell[data-theme="light"] .command-item.is-active {
+  border-color: #b99ed8;
+  background: #f0e9f8;
+  box-shadow: inset 2px 0 #8965b3;
+}
+.site-shell[data-theme="light"] .command-empty {
+  border-color: #d9cce8;
+  color: #665977;
+}
+@media (max-width: 420px) {
+  .command-dialog { padding: 19px; }
+  .command-search-input { min-height: 46px; font-size: .84rem; }
+  .command-list { max-height: min(52vh, 390px); }
+  .command-hint { line-height: 1.8; }
+}

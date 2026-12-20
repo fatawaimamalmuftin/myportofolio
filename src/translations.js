@@ -31,7 +31,10 @@ const en = {
     title: "Jump anywhere",
     closeLabel: "Close command palette",
     actionsLabel: "Quick actions",
-    hint: "Press Esc to close. Theme and project search are available here too.",
+    searchLabel: "Search sections and actions",
+    searchPlaceholder: "Try “projects”, “Go”, or “contact”…",
+    noResults: "No matching action. Try a different search.",
+    hint: "Type to filter · ↑/↓ to navigate · Enter to select · Esc to close.",
     actions: {
       about: { label: "About", description: "Background, approach, and learning" },
       skills: { label: "Skills", description: "Tools, stack, and learning areas" },
@@ -398,7 +401,10 @@ const id = {
     title: "Lompat ke mana saja",
     closeLabel: "Tutup palet perintah",
     actionsLabel: "Aksi cepat",
-    hint: "Tekan Esc untuk menutup. Tema dan pencarian proyek juga tersedia di sini.",
+    searchLabel: "Cari bagian dan tindakan",
+    searchPlaceholder: "Coba “proyek”, “Go”, atau “kontak”…",
+    noResults: "Tidak ada tindakan yang cocok. Coba kata kunci lain.",
+    hint: "Ketik untuk mencari · ↑/↓ untuk navigasi · Enter untuk memilih · Esc untuk menutup.",
     actions: {
       about: { label: "Tentang", description: "Latar belakang, pendekatan, dan pembelajaran" },
       skills: { label: "Keahlian", description: "Perangkat, stack, dan area pembelajaran" },
