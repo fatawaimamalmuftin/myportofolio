@@ -16,6 +16,7 @@ export const projects = [
   {
     number: "01",
     key: "podlab",
+    caseStudy: true,
     title: "PodLab",
     filterCategory: "full-stack",
     technologies: ["React", "TypeScript", "Go", "Gin", "PostgreSQL", "JWT", "Argon2id", "OpenAPI"],
@@ -36,6 +37,7 @@ export const projects = [
   {
     number: "02",
     key: "eventhub",
+    caseStudy: true,
     title: "EventHub",
     filterCategory: "full-stack",
     technologies: ["React 19", "Redux Toolkit", "Tailwind CSS", "Go", "Gin", "PostgreSQL", "Redis", "Swagger"],
@@ -56,6 +58,7 @@ export const projects = [
   {
     number: "03",
     key: "wallet",
+    caseStudy: true,
     title: "E-Wallet",
     filterCategory: "full-stack",
     technologies: ["React", "Vite", "Go", "Gin", "PostgreSQL", "Redis", "JWT", "Xendit"],

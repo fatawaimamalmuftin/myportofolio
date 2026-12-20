@@ -3,6 +3,8 @@ import profileImage from "./assets/profile.webp";
 import CommandPalette from "./components/CommandPalette";
 import InteractiveCursor from "./components/InteractiveCursor";
 import ProjectQuickView from "./components/ProjectQuickView";
+import ProjectCaseStudy from "./components/ProjectCaseStudy";
+import { caseStudyCopy } from "./experienceData";
 import PrintResume from "./components/PrintResume";
 import usePortfolioMotion from "./hooks/usePortfolioMotion";
 import {
@@ -111,7 +113,7 @@ function ExternalLinks({ links }) {
   );
 }
 
-function ProjectCard({ project, content, t, onQuickView, isFeatured = false, viewMode = "grid" }) {
+function ProjectCard({ project, content, t, language, onQuickView, onCaseStudy, isFeatured = false, viewMode = "grid" }) {
   const titleId = `project-title-${project.number}`;
   const cardClassName = [
     "project-card",
@@ -147,6 +149,11 @@ function ProjectCard({ project, content, t, onQuickView, isFeatured = false, vie
         </div>
         <h3 id={titleId}>{project.title}</h3>
         <p className="project-description">{content.description}</p>
+        {project.caseStudy ? (
+          <button className="project-case-study-button" type="button" onClick={() => onCaseStudy(project)} aria-haspopup="dialog">
+            {language === "id" ? "Jelajahi studi kasus" : "Explore case study"} <span aria-hidden="true">↗</span>
+          </button>
+        ) : null}
         <button
           className="project-quickview-button"
           type="button"
@@ -198,6 +205,7 @@ function App() {
   const [shareStatus, setShareStatus] = useState("idle");
   const [commandOpen, setCommandOpen] = useState(false);
   const [quickViewProject, setQuickViewProject] = useState(getInitialQuickViewProject);
+  const [caseStudyProject, setCaseStudyProject] = useState(null);
   const [quickViewCopyStatus, setQuickViewCopyStatus] = useState("idle");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -940,8 +948,10 @@ function App() {
                   project={project}
                   content={getProjectCopy(t, project)}
                   t={t}
+                  language={language}
                   key={project.key}
                   onQuickView={openQuickView}
+                  onCaseStudy={setCaseStudyProject}
                   isFeatured={project.key === "podlab"}
                   viewMode={projectView}
                 />
@@ -1055,6 +1065,15 @@ function App() {
         onClose={() => setCommandOpen(false)}
         actions={commandActions}
         copy={t.command}
+      />
+
+      <ProjectCaseStudy
+        key={caseStudyProject?.key ?? "closed"}
+        project={caseStudyProject}
+        content={caseStudyProject ? getProjectCopy(t, caseStudyProject) : null}
+        copy={caseStudyCopy[language]}
+        language={language}
+        onClose={() => setCaseStudyProject(null)}
       />
 
       <ProjectQuickView
