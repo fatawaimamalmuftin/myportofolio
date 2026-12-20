@@ -14,6 +14,7 @@ const en = {
     about: "About",
     skills: "Skills",
     projects: "Projects",
+    journal: "Engineering journal",
     journey: "Journey",
     contact: "Contact",
     openPaletteLabel: "Open command palette",
@@ -35,6 +36,7 @@ const en = {
       about: { label: "About", description: "Background, approach, and learning" },
       skills: { label: "Skills", description: "Tools, stack, and learning areas" },
       projects: { label: "Projects", description: "Browse selected project work" },
+      journal: { label: "Engineering journal", description: "Technical notes and implementation themes" },
       journey: { label: "Journey", description: "Training and education timeline" },
       contact: { label: "Contact", description: "Email, GitHub, and LinkedIn" },
       themeToLight: { label: "Switch to light mode", description: "Toggle the portfolio theme" },
@@ -320,7 +322,7 @@ const en = {
     ],
   },
   contact: {
-    kicker: "05 / Contact",
+    kicker: "06 / Contact",
     titleLead: "Let's build something",
     titleAccent: "meaningful.",
     description:
@@ -379,6 +381,7 @@ const id = {
     about: "Tentang",
     skills: "Keahlian",
     projects: "Proyek",
+    journal: "Catatan engineering",
     journey: "Perjalanan",
     contact: "Kontak",
     openPaletteLabel: "Buka palet perintah",
@@ -400,6 +403,7 @@ const id = {
       about: { label: "Tentang", description: "Latar belakang, pendekatan, dan pembelajaran" },
       skills: { label: "Keahlian", description: "Perangkat, stack, dan area pembelajaran" },
       projects: { label: "Proyek", description: "Telusuri proyek pilihan" },
+      journal: { label: "Catatan engineering", description: "Catatan teknis dan tema implementasi" },
       journey: { label: "Perjalanan", description: "Lini masa pelatihan dan pendidikan" },
       contact: { label: "Kontak", description: "Email, GitHub, dan LinkedIn" },
       themeToLight: { label: "Beralih ke mode terang", description: "Ubah tema portofolio" },
@@ -685,7 +689,7 @@ const id = {
     ],
   },
   contact: {
-    kicker: "05 / Kontak",
+    kicker: "06 / Kontak",
     titleLead: "Mari membangun sesuatu yang",
     titleAccent: "bermakna.",
     description:

@@ -168,6 +168,33 @@ export const engineeringJournalCopy = {
   },
 };
 
+export const skillMapCopy = {
+  en: {
+    eyebrow: "Technology index",
+    title: "Explore the stack by project.",
+    description: "Choose a technology to see where it appears in the selected project work. Counts are based on the technologies listed for each project.",
+    skillCountLabel: "skills",
+    filterLabel: "Filter skill groups",
+    allGroups: "All groups",
+    relatedProjects: "Related projects",
+    projectMatches: "matching projects",
+    noProjects: "No selected project currently lists this technology. It may be part of learning or supporting practice.",
+    viewInProjects: "Filter project gallery by this skill",
+  },
+  id: {
+    eyebrow: "Indeks teknologi",
+    title: "Jelajahi stack berdasarkan proyek.",
+    description: "Pilih teknologi untuk melihat proyek pilihan yang mencantumkannya. Jumlah kecocokan berdasarkan daftar teknologi pada setiap proyek.",
+    skillCountLabel: "keahlian",
+    filterLabel: "Filter kelompok keahlian",
+    allGroups: "Semua kelompok",
+    relatedProjects: "Proyek terkait",
+    projectMatches: "proyek yang cocok",
+    noProjects: "Belum ada proyek pilihan yang mencantumkan teknologi ini. Teknologi tersebut mungkin masih menjadi area pembelajaran atau praktik pendukung.",
+    viewInProjects: "Filter galeri proyek dengan keahlian ini",
+  },
+};
+
 export const recruiterModeCopy = {
   en: {
     button: "Recruiter view",

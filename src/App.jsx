@@ -5,7 +5,9 @@ import InteractiveCursor from "./components/InteractiveCursor";
 import ProjectQuickView from "./components/ProjectQuickView";
 import ProjectCaseStudy from "./components/ProjectCaseStudy";
 import RecruiterOverview from "./components/RecruiterOverview";
-import { caseStudyCopy, recruiterModeCopy } from "./experienceData";
+import SkillMap from "./components/SkillMap";
+import EngineeringJournal from "./components/EngineeringJournal";
+import { caseStudyCopy, engineeringJournalCopy, recruiterModeCopy, skillMapCopy } from "./experienceData";
 import PrintResume from "./components/PrintResume";
 import usePortfolioMotion from "./hooks/usePortfolioMotion";
 import {
@@ -20,7 +22,7 @@ import { translations } from "./translations";
 
 const LANGUAGE_STORAGE_KEY = "portfolio-language";
 const PROJECT_QUERY_PARAM = "project";
-const SECTION_IDS = ["about", "skills", "projects", "journey", "contact"];
+const SECTION_IDS = ["about", "skills", "projects", "journal", "journey", "contact"];
 
 function findProjectByKey(key) {
   if (!key) return null;
@@ -599,6 +601,7 @@ function App() {
     { id: "about", ...t.command.actions.about, onSelect: () => goToSection("about") },
     { id: "skills", ...t.command.actions.skills, onSelect: () => goToSection("skills") },
     { id: "projects", ...t.command.actions.projects, onSelect: () => goToSection("projects") },
+    { id: "journal", ...t.command.actions.journal, onSelect: () => goToSection("journal") },
     { id: "journey", ...t.command.actions.journey, onSelect: () => goToSection("journey") },
     { id: "contact", ...t.command.actions.contact, onSelect: () => goToSection("contact") },
     {
@@ -613,6 +616,7 @@ function App() {
     about: t.nav.about,
     skills: t.nav.skills,
     projects: t.nav.projects,
+    journal: t.nav.journal,
     journey: t.nav.journey,
     contact: t.nav.contact,
   };
@@ -798,7 +802,7 @@ function App() {
               </div>
             </div>
           </div>
-          <div className="hero-bottom container"><span>{t.hero.scrollToExplore}</span><span className="scroll-line" /><span>01 — 05</span></div>
+          <div className="hero-bottom container"><span>{t.hero.scrollToExplore}</span><span className="scroll-line" /><span>01 — 06</span></div>
         </section>
 
         <div className="motion-marquee" aria-label={language === "id" ? "Rasa ingin tahu, membangun, menyempurnakan, mengulang" : "Curiosity, build, refine, repeat"}>
@@ -876,6 +880,14 @@ function App() {
               })}
             </div>
             <p className="skill-hint">{t.skills.hint}</p>
+            <SkillMap
+              groups={skillGroups}
+              groupTitles={t.skills.groups}
+              projects={projects}
+              copy={skillMapCopy[language]}
+              onOpenProject={openQuickView}
+              onExploreSkill={handleSkillSelect}
+            />
             <div className="learning-panel panel" data-reveal>
               <div>
                 <span className="panel-kicker">{t.skills.learningKicker}</span>
@@ -990,10 +1002,16 @@ function App() {
           )}
         </section>
 
+        <EngineeringJournal
+          copy={engineeringJournalCopy[language]}
+          projects={projects}
+          onOpenProject={openQuickView}
+        />
+
         <section className="section section-muted" id="journey">
           <div className="container">
             <SectionHeading
-              number="04"
+              number="05"
               eyebrow={t.journey.eyebrow}
               title={t.journey.title}
               description={t.journey.description}

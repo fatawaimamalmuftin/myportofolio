@@ -590,3 +590,260 @@
 @media print {
   .recruiter-backdrop { display: none !important; }
 }
+
+
+/* Interactive skill map and engineering journal. */
+.skill-map-panel {
+  display: grid;
+  gap: 22px;
+  padding: clamp(22px,3.6vw,34px);
+  margin: 34px 0 28px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+}
+.skill-map-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+.skill-map-heading h3 {
+  margin: 0 0 8px;
+  color: var(--ds-ink);
+  font: 500 clamp(1.6rem,3vw,2.35rem)/1.05 var(--ds-font-display);
+  letter-spacing: -.04em;
+}
+.skill-map-heading > div > p:last-child {
+  max-width: 630px;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: .76rem;
+  line-height: 1.7;
+}
+.skill-map-count {
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-accent);
+  font-size: .62rem;
+  font-weight: 700;
+}
+.skill-map-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-map-filters button {
+  min-height: 31px;
+  padding: 0 10px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-muted);
+  background: transparent;
+  font-size: .62rem;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+.skill-map-filters button:hover { border-color: var(--ds-accent); color: var(--ds-ink); }
+.skill-map-filters button.is-active {
+  border-color: var(--ds-accent);
+  color: var(--ds-accent-ink);
+  background: var(--ds-accent);
+}
+.skill-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(245px,.65fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.skill-map-groups { display: grid; gap: 10px; }
+.skill-map-group {
+  padding: 13px 14px 14px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-page-alt);
+}
+.skill-map-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.skill-map-group-heading > span {
+  color: var(--ds-accent);
+  font: italic .83rem var(--ds-font-display);
+}
+.skill-map-group-heading strong { color: var(--ds-ink); font-size: .7rem; }
+.skill-map-nodes { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-map-nodes button {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-muted);
+  background: transparent;
+  font-size: .61rem;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.skill-map-nodes button > span { color: var(--ds-accent); font-size: .56rem; }
+.skill-map-nodes button:hover { border-color: var(--ds-accent); color: var(--ds-ink); transform: translateY(-1px); }
+.skill-map-nodes button.is-selected {
+  border-color: var(--ds-accent);
+  color: var(--ds-accent-ink);
+  background: var(--ds-accent);
+}
+.skill-map-nodes button.is-selected > span { color: var(--ds-accent-ink); }
+.skill-map-results {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface-raised);
+}
+.skill-map-results h4 {
+  margin: 0;
+  color: var(--ds-ink);
+  font: 500 1.7rem/1.1 var(--ds-font-display);
+}
+.skill-map-result-count { margin: 6px 0 12px; color: var(--ds-muted); font-size: .65rem; }
+.skill-map-project-list { display: grid; gap: 6px; }
+.skill-map-project-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.skill-map-project-list button:hover {
+  border-color: var(--ds-accent);
+  background: color-mix(in srgb,var(--ds-accent) 8%,transparent);
+  transform: translateX(2px);
+}
+.skill-map-project-list button > span:first-child { display: grid; gap: 4px; }
+.skill-map-project-list small { color: var(--ds-muted); font-size: .55rem; text-transform: uppercase; letter-spacing: .1em; }
+.skill-map-project-list strong { font-size: .68rem; }
+.skill-map-project-list button > span:last-child { color: var(--ds-accent); }
+.skill-map-empty { margin: 4px 0 12px; color: var(--ds-muted); font-size: .68rem; line-height: 1.6; }
+.skill-map-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0;
+  margin-top: auto;
+  border: 0;
+  border-top: 1px solid var(--ds-line);
+  border-radius: 0;
+  color: var(--ds-accent);
+  background: transparent;
+  font-size: .62rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.skill-map-view-all:hover { color: var(--ds-ink); }
+
+/* Engineering journal: concise evidence notes, linked back to projects. */
+.engineering-journal-section { border-top: 1px solid var(--ds-line); }
+.engineering-journal-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 26px;
+}
+.engineering-journal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 0 26px;
+  border-top: 1px solid var(--ds-line);
+  transition: transform 260ms cubic-bezier(.22,1,.36,1), border-color 220ms ease;
+}
+.engineering-journal-card:hover { border-color: var(--ds-accent); transform: translateY(-3px); }
+.engineering-journal-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ds-accent);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.engineering-journal-topline span:first-child { font: italic .88rem var(--ds-font-display); }
+.engineering-journal-card h3 {
+  max-width: 440px;
+  margin: 18px 0 9px;
+  color: var(--ds-ink);
+  font: 500 clamp(1.5rem,2.4vw,2.1rem)/1.08 var(--ds-font-display);
+  letter-spacing: -.04em;
+}
+.engineering-journal-card > p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: .76rem;
+  line-height: 1.8;
+}
+.engineering-journal-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.engineering-journal-projects button, .engineering-journal-projects > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-muted);
+  background: transparent;
+  font-size: .6rem;
+}
+.engineering-journal-projects button { cursor: pointer; }
+.engineering-journal-projects button:hover {
+  border-color: var(--ds-accent);
+  color: var(--ds-ink);
+  background: color-mix(in srgb,var(--ds-accent) 8%,transparent);
+}
+.engineering-journal-projects button span { color: var(--ds-accent); }
+@media (max-width: 920px) {
+  .nav-menu { gap: clamp(8px,1.25vw,15px); }
+  .nav-menu a { font-size: .64rem; }
+  .recruiter-mode-trigger { padding-inline: 8px; }
+}
+@media (max-width: 760px) {
+  .skill-map-layout { grid-template-columns: minmax(0,1fr); }
+  .skill-map-results { min-height: 170px; }
+  .engineering-journal-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .skill-map-panel { padding: 18px 14px; margin-block: 26px; }
+  .skill-map-heading { flex-direction: column; }
+  .skill-map-count { align-self: flex-start; }
+  .skill-map-filters { gap: 5px; }
+  .skill-map-filters button { padding-inline: 8px; font-size: .58rem; }
+  .skill-map-group { padding: 12px; }
+  .engineering-journal-card { padding-block: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-map-filters button, .skill-map-nodes button, .skill-map-project-list button,
+  .engineering-journal-card, .engineering-journal-projects button { transition: none; }
+}
