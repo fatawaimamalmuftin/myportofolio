@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import profileImage from "./assets/profile.webp";
 import CommandPalette from "./components/CommandPalette";
+import InteractiveCursor from "./components/InteractiveCursor";
 import ProjectQuickView from "./components/ProjectQuickView";
 import PrintResume from "./components/PrintResume";
 import {
@@ -149,6 +150,7 @@ function ProjectCard({ project, content, t, onQuickView, isFeatured = false, vie
           type="button"
           onClick={() => onQuickView(project)}
           aria-haspopup="dialog"
+          data-cursor-label={t.projects.quickView}
         >
           {t.projects.quickView} <span aria-hidden="true">↗</span>
         </button>
@@ -562,6 +564,7 @@ function App() {
 
   return (
     <div className="site-shell" data-theme={theme} id="top">
+      <InteractiveCursor />
       <div className="reading-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${scrollProgress})` }} />
       </div>
