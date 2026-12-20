@@ -223,6 +223,53 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
+    const wrapper = document.querySelector(".hero-portrait-wrap");
+    if (!wrapper) return undefined;
+
+    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!hoverQuery.matches || motionQuery.matches) return undefined;
+
+    let frameId = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const renderTilt = () => {
+      frameId = 0;
+      wrapper.style.setProperty("--parallax-x", `${(pointerX * 3.5).toFixed(2)}deg`);
+      wrapper.style.setProperty("--parallax-y", `${(pointerY * -3.5).toFixed(2)}deg`);
+      wrapper.classList.add("is-parallax-active");
+    };
+
+    const handlePointerMove = (event) => {
+      const rect = wrapper.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+      pointerY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+      if (!frameId) frameId = window.requestAnimationFrame(renderTilt);
+    };
+
+    const resetTilt = () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      wrapper.classList.remove("is-parallax-active");
+      wrapper.style.removeProperty("--parallax-x");
+      wrapper.style.removeProperty("--parallax-y");
+    };
+
+    wrapper.addEventListener("pointermove", handlePointerMove, { passive: true });
+    wrapper.addEventListener("pointerleave", resetTilt, { passive: true });
+    window.addEventListener("blur", resetTilt);
+
+    return () => {
+      resetTilt();
+      wrapper.removeEventListener("pointermove", handlePointerMove);
+      wrapper.removeEventListener("pointerleave", resetTilt);
+      window.removeEventListener("blur", resetTilt);
+    };
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = language;
     document.title = t.meta.title;
     try {
@@ -718,6 +765,19 @@ function App() {
           </div>
           <div className="hero-bottom container"><span>{t.hero.scrollToExplore}</span><span className="scroll-line" /><span>01 — 05</span></div>
         </section>
+
+        <div className="motion-marquee" aria-label={language === "id" ? "Rasa ingin tahu, membangun, menyempurnakan, mengulang" : "Curiosity, build, refine, repeat"}>
+          <div className="motion-marquee-track" aria-hidden="true">
+            <span>{language === "id" ? "Rasa ingin tahu" : "Curiosity"}</span>
+            <span>{language === "id" ? "Membangun dengan tujuan" : "Build with intent"}</span>
+            <span>{language === "id" ? "Menyempurnakan detail" : "Refine the details"}</span>
+            <span>{language === "id" ? "Terus bereksperimen" : "Keep exploring"}</span>
+            <span>{language === "id" ? "Rasa ingin tahu" : "Curiosity"}</span>
+            <span>{language === "id" ? "Membangun dengan tujuan" : "Build with intent"}</span>
+            <span>{language === "id" ? "Menyempurnakan detail" : "Refine the details"}</span>
+            <span>{language === "id" ? "Terus bereksperimen" : "Keep exploring"}</span>
+          </div>
+        </div>
 
         <section className="section container" id="about">
           <SectionHeading
