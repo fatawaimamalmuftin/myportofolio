@@ -1,6 +1,8 @@
 import aiImage from "./assets/chatbot.webp";
 import movieImage from "./assets/movie.webp";
 import lksaImage from "./assets/lksa.webp";
+import eventhubImage from "./assets/eventhub-demo.webp";
+import walletImage from "./assets/wallet-demo.webp";
 
 export const cvProfile = {
   email: "fatawaimamalmuftin17@gmail.com",
@@ -41,7 +43,7 @@ export const projects = [
       data: ["PostgreSQL", "Redis"],
       contract: ["Swagger"],
     },
-    visual: "eventhub",
+    image: eventhubImage,
     links: [
       { labelKey: "combinedRepo", href: "https://github.com/fatawaimamalmuftin/EventhHub-Apps" },
       { labelKey: "frontend", href: "https://github.com/fatawaimamalmuftin/eventhub" },
@@ -61,10 +63,11 @@ export const projects = [
       data: ["PostgreSQL", "Redis"],
       payments: ["Xendit"],
     },
-    visual: "wallet",
+    image: walletImage,
     links: [
       { labelKey: "frontendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_frontend" },
       { labelKey: "backendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_backend" },
+      { labelKey: "frontendPreview", href: "https://ewallet-koda.vercel.app/home" },
     ],
   },
   {

@@ -4,6 +4,7 @@ import CommandPalette from "./components/CommandPalette";
 import InteractiveCursor from "./components/InteractiveCursor";
 import ProjectQuickView from "./components/ProjectQuickView";
 import PrintResume from "./components/PrintResume";
+import usePortfolioMotion from "./hooks/usePortfolioMotion";
 import {
   cvProfile,
   getProjectCopy,
@@ -120,7 +121,7 @@ function ProjectCard({ project, content, t, onQuickView, isFeatured = false, vie
 
   return (
     <article className={cardClassName} data-reveal aria-labelledby={titleId}>
-      <div className="project-media">
+      <div className="project-media" data-cursor-label={t.projects.quickView}>
         {project.image ? (
           <img
             src={project.image}
@@ -169,7 +170,7 @@ function ProjectCard({ project, content, t, onQuickView, isFeatured = false, vie
 
 function SectionHeading({ number, eyebrow, title, description }) {
   return (
-    <div className="section-heading">
+    <div className="section-heading" data-reveal>
       <div className="section-eyebrow"><span>{number}</span>{eyebrow}</div>
       <h2>{title}</h2>
       {description ? <p>{description}</p> : null}
@@ -186,6 +187,8 @@ function getInitialLanguage() {
 }
 
 function App() {
+  usePortfolioMotion();
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState("all");
   const [projectSearch, setProjectSearch] = useState("");

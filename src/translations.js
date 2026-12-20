@@ -161,6 +161,7 @@ const en = {
       },
     },
     eventhub: {
+      imageAlt: "EventHub guest discovery page with event listings and community categories",
       category: "Community and event platform",
       status: "Frontend preview",
       description:
@@ -185,6 +186,7 @@ const en = {
       },
     },
     wallet: {
+      imageAlt: "E-Wallet demo landing page with a digital wallet and mobile payment dashboard preview",
       category: "Koda Academy team project",
       status: "Bootcamp project",
       description:
@@ -196,7 +198,7 @@ const en = {
       ],
       note:
         "Completed as part of the Koda Academy team project (Regu Mawar). The linked repositories are forks of the upstream project.",
-      links: { frontendRepo: "Frontend repository", backendRepo: "Backend repository" },
+      links: { frontendRepo: "Frontend repository", backendRepo: "Backend repository", frontendPreview: "Live demo" },
       visual: {
         title: "E-Wallet",
         subtitle: "Account overview",
@@ -523,6 +525,7 @@ const id = {
       },
     },
     eventhub: {
+      imageAlt: "Halaman penjelajahan EventHub sebagai tamu dengan daftar acara dan kategori komunitas",
       category: "Platform komunitas dan acara",
       status: "Pratinjau frontend",
       description:
@@ -547,6 +550,7 @@ const id = {
       },
     },
     wallet: {
+      imageAlt: "Halaman demo E-Wallet dengan pratinjau dompet digital dan dashboard pembayaran seluler",
       category: "Proyek tim Koda Academy",
       status: "Proyek bootcamp",
       description:
@@ -558,7 +562,7 @@ const id = {
       ],
       note:
         "Diselesaikan sebagai bagian dari proyek tim Koda Academy (Regu Mawar). Repositori yang ditautkan adalah fork dari proyek upstream.",
-      links: { frontendRepo: "Repositori frontend", backendRepo: "Repositori backend" },
+      links: { frontendRepo: "Repositori frontend", backendRepo: "Repositori backend", frontendPreview: "Demo langsung" },
       visual: {
         title: "E-Wallet",
         subtitle: "Ringkasan akun",
