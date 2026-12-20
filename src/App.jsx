@@ -5,212 +5,127 @@ import movieImage from "./assets/movie.webp";
 import aiImage from "./assets/chatbot.webp";
 import CommandPalette from "./components/CommandPalette";
 import ProjectQuickView from "./components/ProjectQuickView";
+import { translations } from "./translations";
+
+const LANGUAGE_STORAGE_KEY = "portfolio-language";
+const SECTION_IDS = ["about", "skills", "projects", "journey", "contact"];
 
 const projects = [
   {
     number: "01",
+    key: "podlab",
     title: "PodLab",
     filterCategory: "full-stack",
-    category: "Full-stack SaaS proof of concept",
-    status: "Hosted proof of concept",
-    description:
-      "A multi-module platform prototype that brings authentication, a wallet ledger, payment intents, container templates, and an AI service marketplace into one workspace.",
-    highlights: [
-      "Go and Gin REST API with PostgreSQL-backed workflows",
-      "React and TypeScript dashboard with authenticated modules",
-      "JWT sessions, Argon2id password hashing, OpenAPI contract, and idempotent operations",
-    ],
     technologies: ["React", "TypeScript", "Go", "Gin", "PostgreSQL", "JWT", "Argon2id", "OpenAPI"],
     visual: "podlab",
-    note:
-      "Scope note: payment and AI providers are deterministic mocks. Container actions use FakeRuntime; the project does not process real money, call an external AI provider, or execute user workloads in Docker.",
     links: [
-      { label: "Source code", href: "https://github.com/fatawaimamalmuftin/podlab-platform" },
-      { label: "Hosted preview", href: "https://podlab-platform.vercel.app" },
+      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/podlab-platform" },
+      { labelKey: "hostedPreview", href: "https://podlab-platform.vercel.app" },
     ],
   },
   {
     number: "02",
+    key: "eventhub",
     title: "EventHub",
     filterCategory: "full-stack",
-    category: "Community and event platform",
-    status: "Frontend preview",
-    description:
-      "A full-stack application for discovering events, joining or creating activities, exploring communities, and managing user profiles.",
-    highlights: [
-      "React 19 frontend with Redux Toolkit, Redux Persist, and React Router",
-      "Go and Gin backend connected to PostgreSQL and Redis",
-      "Authentication, event participation, community pages, and an admin dashboard",
-    ],
     technologies: ["React 19", "Redux Toolkit", "Tailwind CSS", "Go", "Gin", "PostgreSQL", "Redis", "Swagger"],
     visual: "eventhub",
-    note:
-      "The hosted link is a frontend preview. The backend source is available separately on GitHub.",
     links: [
-      { label: "Combined repository", href: "https://github.com/fatawaimamalmuftin/EventhHub-Apps" },
-      { label: "Frontend", href: "https://github.com/fatawaimamalmuftin/eventhub" },
-      { label: "Backend", href: "https://github.com/fatawaimamalmuftin/eventhub-be" },
-      { label: "Frontend preview", href: "https://eventhub-vert-beta.vercel.app" },
+      { labelKey: "combinedRepo", href: "https://github.com/fatawaimamalmuftin/EventhHub-Apps" },
+      { labelKey: "frontend", href: "https://github.com/fatawaimamalmuftin/eventhub" },
+      { labelKey: "backend", href: "https://github.com/fatawaimamalmuftin/eventhub-be" },
+      { labelKey: "frontendPreview", href: "https://eventhub-vert-beta.vercel.app" },
     ],
   },
   {
     number: "03",
+    key: "wallet",
     title: "E-Wallet",
     filterCategory: "full-stack",
-    category: "Koda Academy team project",
-    status: "Bootcamp project",
-    description:
-      "A digital wallet application developed as a team learning project, covering account access, wallet operations, transaction history, and payment top-ups.",
-    highlights: [
-      "React and Vite frontend with Redux Toolkit and form handling",
-      "Go and Gin REST API with PostgreSQL and Redis",
-      "Authentication, transaction PIN, peer-to-peer transfers, and Xendit top-up flows",
-    ],
     technologies: ["React", "Vite", "Go", "Gin", "PostgreSQL", "Redis", "JWT", "Xendit"],
     visual: "wallet",
-    note:
-      "Completed as part of the Koda Academy team project (Regu Mawar). The linked repositories are forks of the upstream project.",
     links: [
-      { label: "Frontend repository", href: "https://github.com/fatawaimamalmuftin/e-wallet_frontend" },
-      { label: "Backend repository", href: "https://github.com/fatawaimamalmuftin/e-wallet_backend" },
+      { labelKey: "frontendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_frontend" },
+      { labelKey: "backendRepo", href: "https://github.com/fatawaimamalmuftin/e-wallet_backend" },
     ],
   },
   {
     number: "04",
+    key: "shortlink",
     title: "ShortLink API",
     filterCategory: "backend",
-    category: "Go backend API project",
-    status: "GitHub repository",
-    description:
-      "A backend API for authenticated, user-owned short-link management. Users can create links with custom slugs, list their saved links, and delete links they own.",
-    highlights: [
-      "Go and Gin REST API with PostgreSQL through pgx connection pooling",
-      "JWT authentication, Argon2id password hashing, and Redis-backed token blacklist for logout",
-      "User-scoped link creation, listing, and deletion with custom slug validation",
-    ],
     technologies: ["Go", "Gin", "PostgreSQL", "Redis", "JWT", "Argon2id", "Docker Compose"],
     visual: "shortlink",
-    note:
-      "The current repository focuses on authenticated link management. A public redirect endpoint and live demo are not included.",
     links: [
-      { label: "Source code", href: "https://github.com/fatawaimamalmuftin/be-short-link" },
+      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/be-short-link" },
     ],
   },
   {
     number: "05",
+    key: "aiNews",
     title: "AI News Summarizer",
     filterCategory: "ai",
-    category: "AI-assisted web application",
-    status: "Personal project",
-    description:
-      "A small web application that turns long news text into easier-to-read summaries with selectable output formats.",
-    highlights: [
-      "Built with native PHP 8.2",
-      "Connects to IBM Granite 3.3 8B Instruct through the Replicate API",
-      "Supports concise, detailed, and bullet-point summaries",
-    ],
     technologies: ["PHP 8.2", "IBM Granite", "Replicate API", "HTML", "JavaScript"],
     image: aiImage,
-    imageAlt: "AI News Summarizer project preview",
-    note: "",
     links: [
-      { label: "Source code", href: "https://github.com/fatawaimamalmuftin/ai-news-summarizer" },
+      { labelKey: "source", href: "https://github.com/fatawaimamalmuftin/ai-news-summarizer" },
     ],
   },
   {
     number: "06",
+    key: "movieCatalog",
     title: "MovieCatalog",
     filterCategory: "frontend",
-    category: "Movie discovery interface",
-    status: "Archived project",
-    description:
-      "A movie catalogue interface for browsing popular films and viewing movie information through data from The Movie Database API.",
-    highlights: [
-      "HTML and JavaScript interface styled with Tailwind CSS via CDN",
-      "Axios for HTTP requests and TMDB API integration",
-      "A simple multi-page movie browsing experience",
-    ],
     technologies: ["HTML", "JavaScript", "Tailwind CSS", "Axios", "TMDB API"],
     image: movieImage,
-    imageAlt: "MovieCatalog project preview",
-    note:
-      "The previous live demo is currently unavailable. The public source repository is being reviewed for credential hygiene, so this entry is presented as an archived project without a source or demo link.",
     links: [],
   },
   {
     number: "07",
+    key: "lksa",
     title: "LKSA Information System",
     filterCategory: "academic",
-    category: "Academic thesis project",
-    status: "Academic project",
-    description:
-      "A web-based information system created for an academic project to support data and activity management for a social welfare foundation.",
-    highlights: [
-      "PHP application built with CodeIgniter 3",
-      "MySQL database integration",
-      "Responsive interface using Bootstrap",
-    ],
     technologies: ["PHP", "CodeIgniter 3", "MySQL", "Bootstrap"],
     image: lksaImage,
-    imageAlt: "LKSA Information System project preview",
-    note: "Final academic project (2024). A public repository link is not currently available.",
     links: [],
   },
 ];
 
-const projectFilters = [
-  { label: "All projects", value: "all" },
-  { label: "Full Stack", value: "full-stack" },
-  { label: "Backend", value: "backend" },
-  { label: "AI", value: "ai" },
-  { label: "Frontend", value: "frontend" },
-  { label: "Academic", value: "academic" },
-];
+const projectFilters = ["all", "full-stack", "backend", "ai", "frontend", "academic"];
 
 const skillGroups = [
   {
-    title: "Frontend",
-    description: "Building responsive interfaces and application flows.",
+    key: "frontend",
     skills: ["JavaScript", "React", "Redux Toolkit", "React Router", "Tailwind CSS", "HTML", "CSS"],
   },
   {
-    title: "Backend",
-    description: "Designing APIs and implementing application logic.",
+    key: "backend",
     skills: ["Go", "Gin", "Node.js", "Express", "PHP", "CodeIgniter 3", "REST APIs", "JWT"],
   },
   {
-    title: "Data and tooling",
-    description: "Working with persistence, development tools, and API contracts.",
+    key: "data",
     skills: ["PostgreSQL", "MySQL", "Redis", "Docker", "Linux", "Git", "GitHub", "Swagger / OpenAPI"],
   },
   {
-    title: "Quality practices",
-    description: "Testing and maintaining predictable application behavior.",
+    key: "quality",
     skills: ["API Testing", "Jest Fundamentals", "Unit Testing", "CI/CD Fundamentals", "Argon2id"],
   },
 ];
 
-const learningSkills = [
-  {
-    name: "TypeScript",
-    level: "Self-directed learning",
-    detail: "Building familiarity with typed JavaScript and applying it in project work.",
-  },
-  {
-    name: "Python",
-    level: "Self-directed learning",
-    detail: "Studying the language fundamentals and practicing through small exercises.",
-  },
-];
+const learningSkills = ["TypeScript", "Python"];
 
-function ProjectVisual({ variant }) {
-  const labels = {
-    podlab: { title: "PodLab workspace", subtitle: "Platform overview", metric: "Services", values: ["Wallet", "Containers", "AI catalog"] },
-    eventhub: { title: "EventHub", subtitle: "Explore communities", metric: "Discover", values: ["Events", "Communities", "My activity"] },
-    wallet: { title: "E-Wallet", subtitle: "Account overview", metric: "Wallet", values: ["Balance", "Transfers", "History"] },
-    shortlink: { title: "ShortLink API", subtitle: "Link management", metric: "My links", values: ["Create", "My links", "Access"] },
+function getProjectCopy(t, project) {
+  const data = t.projectData[project.key];
+  return {
+    ...data,
+    links: project.links.map((link) => ({ ...link, label: data.links[link.labelKey] })),
   };
-  const item = labels[variant];
+}
+
+function ProjectVisual({ variant, t }) {
+  const item = t.projectData?.[variant]?.visual;
+  if (!item) return null;
+  const badges = t.projects.visual.badges;
 
   return (
     <div className={"project-visual project-visual--" + variant} aria-hidden="true">
@@ -229,13 +144,13 @@ function ProjectVisual({ variant }) {
             <span className="visual-overline">{item.subtitle}</span>
             <div className="visual-title-row">
               <strong>{item.metric}</strong>
-              <span className="visual-mini-button">Overview</span>
+              <span className="visual-mini-button">{t.projects.visual.overview}</span>
             </div>
             <div className="visual-metrics">
               {item.values.map((value, index) => (
                 <div className="visual-metric" key={value}>
                   <span>{value}</span>
-                  <b>{index === 0 ? "Active" : index === 1 ? "Ready" : "View"}</b>
+                  <b>{badges[index] || badges[badges.length - 1]}</b>
                 </div>
               ))}
             </div>
@@ -245,7 +160,7 @@ function ProjectVisual({ variant }) {
           </div>
         </div>
       </div>
-      <span className="visual-caption">Interface concept</span>
+      <span className="visual-caption">{t.projects.visual.caption}</span>
     </div>
   );
 }
@@ -270,7 +185,7 @@ function ExternalLinks({ links }) {
   );
 }
 
-function ProjectCard({ project, onQuickView }) {
+function ProjectCard({ project, content, t, onQuickView }) {
   const titleId = `project-title-${project.number}`;
 
   return (
@@ -279,40 +194,40 @@ function ProjectCard({ project, onQuickView }) {
         {project.image ? (
           <img
             src={project.image}
-            alt={project.imageAlt}
+            alt={content.imageAlt}
             width="1536"
             height="1024"
             loading="lazy"
             decoding="async"
           />
         ) : (
-          <ProjectVisual variant={project.visual} />
+          <ProjectVisual variant={project.visual} t={t} />
         )}
-        <span className="project-status">{project.status}</span>
+        <span className="project-status">{content.status}</span>
       </div>
 
       <div className="project-body">
         <div className="project-meta">
-          <span>{project.number}</span><span>{project.category}</span>
+          <span>{project.number}</span><span>{content.category}</span>
         </div>
         <h3 id={titleId}>{project.title}</h3>
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{content.description}</p>
         <button
           className="project-quickview-button"
           type="button"
           onClick={() => onQuickView(project)}
           aria-haspopup="dialog"
         >
-          Quick view <span aria-hidden="true">↗</span>
+          {t.projects.quickView} <span aria-hidden="true">↗</span>
         </button>
         <ul className="project-highlights">
-          {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          {content.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
         </ul>
-        <div className="tag-list" aria-label="Technologies used">
+        <div className="tag-list" aria-label={t.projects.technologiesLabel}>
           {project.technologies.map((technology) => <span className="tag" key={technology}>{technology}</span>)}
         </div>
-        {project.note ? <p className="project-note">{project.note}</p> : null}
-        <ExternalLinks links={project.links} />
+        {content.note ? <p className="project-note">{content.note}</p> : null}
+        <ExternalLinks links={content.links} />
       </div>
     </article>
   );
@@ -328,6 +243,14 @@ function SectionHeading({ number, eyebrow, title, description }) {
   );
 }
 
+function getInitialLanguage() {
+  try {
+    return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === "id" ? "id" : "en";
+  } catch {
+    return "en";
+  }
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState("all");
@@ -337,7 +260,11 @@ function App() {
   const [quickViewProject, setQuickViewProject] = useState(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [language, setLanguage] = useState(getInitialLanguage);
+  const [activeSection, setActiveSection] = useState("");
   const searchInputRef = useRef(null);
+  const sectionVisibilityRef = useRef(new Map());
+  const t = translations[language] || translations.en;
   const [theme, setTheme] = useState(() => {
     try {
       return window.localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
@@ -357,6 +284,16 @@ function App() {
       // The selected theme still works when browser storage is unavailable.
     }
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = t.meta.title;
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // The selected language still works when browser storage is unavailable.
+    }
+  }, [language, t]);
 
   useEffect(() => {
     let frameId = 0;
@@ -387,6 +324,83 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const sections = SECTION_IDS
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (sections.length === 0) return undefined;
+
+    const updateActiveSection = () => {
+      const visibility = sectionVisibilityRef.current;
+      let current = "";
+      let largestRatio = 0;
+
+      sections.forEach((section) => {
+        const ratio = visibility.get(section.id) || 0;
+        if (ratio > largestRatio) {
+          largestRatio = ratio;
+          current = section.id;
+        }
+      });
+
+      if (largestRatio < 0.08) {
+        const referenceLine = window.innerHeight * 0.35;
+        current = "";
+        sections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= referenceLine) {
+            current = section.id;
+          }
+        });
+      }
+
+      setActiveSection((previous) => (previous === current ? previous : current));
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      let frameId = 0;
+      const requestFallback = () => {
+        if (frameId) return;
+        frameId = window.requestAnimationFrame(() => {
+          frameId = 0;
+          updateActiveSection();
+        });
+      };
+      updateActiveSection();
+      window.addEventListener("scroll", requestFallback, { passive: true });
+      window.addEventListener("resize", requestFallback, { passive: true });
+      return () => {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        window.removeEventListener("scroll", requestFallback);
+        window.removeEventListener("resize", requestFallback);
+      };
+    }
+
+    const visibility = sectionVisibilityRef.current;
+    visibility.clear();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibility.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        updateActiveSection();
+      },
+      {
+        rootMargin: "-22% 0px -42% 0px",
+        threshold: [0, 0.15, 0.35, 0.6, 0.85, 1],
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    updateActiveSection();
+
+    return () => {
+      observer.disconnect();
+      visibility.clear();
+    };
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -404,7 +418,7 @@ function App() {
 
     if (reducedMotion || !("IntersectionObserver" in window)) {
       revealItems.forEach((item) => item.classList.add("is-visible"));
-      return;
+      return undefined;
     }
 
     revealItems.forEach((item) => item.classList.add("reveal-ready"));
@@ -430,7 +444,16 @@ function App() {
 
   const filteredProjects = projects.filter((project) => {
     const matchesFilter = projectFilter === "all" || project.filterCategory === projectFilter;
-    const searchText = [project.title, project.category, project.description, ...project.technologies]
+    const content = getProjectCopy(t, project);
+    const searchText = [
+      project.title,
+      content.category,
+      content.description,
+      content.status,
+      content.note,
+      ...content.highlights,
+      ...project.technologies,
+    ]
       .join(" ")
       .toLowerCase();
     return matchesFilter && searchText.includes(projectSearch.trim().toLowerCase());
@@ -481,50 +504,102 @@ function App() {
   };
 
   const commandActions = [
-    { id: "about", label: "About", description: "Background, approach, and learning", onSelect: () => goToSection("about") },
-    { id: "skills", label: "Skills", description: "Tools, stack, and learning areas", onSelect: () => goToSection("skills") },
-    { id: "projects", label: "Projects", description: "Browse selected project work", onSelect: () => goToSection("projects") },
-    { id: "journey", label: "Journey", description: "Training and education timeline", onSelect: () => goToSection("journey") },
-    { id: "contact", label: "Contact", description: "Email, GitHub, and LinkedIn", onSelect: () => goToSection("contact") },
-    { id: "theme", label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode", description: "Toggle the portfolio theme", onSelect: () => { toggleTheme(); setCommandOpen(false); } },
-    { id: "search", label: "Focus project search", description: "Jump to project filtering and search", onSelect: focusProjectSearch },
+    { id: "about", ...t.command.actions.about, onSelect: () => goToSection("about") },
+    { id: "skills", ...t.command.actions.skills, onSelect: () => goToSection("skills") },
+    { id: "projects", ...t.command.actions.projects, onSelect: () => goToSection("projects") },
+    { id: "journey", ...t.command.actions.journey, onSelect: () => goToSection("journey") },
+    { id: "contact", ...t.command.actions.contact, onSelect: () => goToSection("contact") },
+    {
+      id: "theme",
+      ...(theme === "dark" ? t.command.actions.themeToLight : t.command.actions.themeToDark),
+      onSelect: () => { toggleTheme(); setCommandOpen(false); },
+    },
+    { id: "search", ...t.command.actions.search, onSelect: focusProjectSearch },
   ];
+
+  const navLabels = {
+    about: t.nav.about,
+    skills: t.nav.skills,
+    projects: t.nav.projects,
+    journey: t.nav.journey,
+    contact: t.nav.contact,
+  };
+
+  const changeLanguage = (nextLanguage) => {
+    setLanguage(nextLanguage);
+  };
+
+  const quickViewContent = quickViewProject ? getProjectCopy(t, quickViewProject) : null;
 
   return (
     <div className="site-shell" data-theme={theme} id="top">
       <div className="reading-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${scrollProgress})` }} />
       </div>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">{t.skipToContent}</a>
       <header className="site-header">
-        <nav className="nav container" aria-label="Main navigation">
-          <a className="brand" href="#top" onClick={closeMenu} aria-label="Fatawa Imam Al Muftin home">F<span>.</span></a>
-          <div className={"nav-menu" + (menuOpen ? " is-open" : "")} id="primary-menu">
-            <a href="#about" onClick={closeMenu}>About</a>
-            <a href="#skills" onClick={closeMenu}>Skills</a>
-            <a href="#projects" onClick={closeMenu}>Projects</a>
-            <a href="#journey" onClick={closeMenu}>Journey</a>
-            <a className="nav-contact" href="#contact" onClick={closeMenu}>Contact <span aria-hidden="true">↗</span></a>
+        <nav className="nav container" aria-label={t.nav.mainLabel}>
+          <a className="brand" href="#top" onClick={closeMenu} aria-label={t.nav.brandHomeLabel}>F<span>.</span></a>
+          <div
+            className={"nav-menu" + (menuOpen ? " is-open" : "")}
+            id="primary-menu"
+          >
+            {SECTION_IDS.map((sectionId) => (
+              <a
+                key={sectionId}
+                href={`#${sectionId}`}
+                className={sectionId === "contact" ? "nav-contact" : undefined}
+                aria-current={activeSection === sectionId ? "location" : undefined}
+                onClick={closeMenu}
+              >
+                {navLabels[sectionId]}
+                {sectionId === "contact" ? <span aria-hidden="true"> ↗</span> : null}
+              </a>
+            ))}
           </div>
           <div className="nav-tools">
+            <div className="language-switch" role="group" aria-label={t.language.label}>
+              <button
+                className="language-option"
+                type="button"
+                aria-pressed={language === "en"}
+                aria-label={t.language.english}
+                title={t.language.english}
+                lang="en"
+                onClick={() => changeLanguage("en")}
+              >
+                EN
+              </button>
+              <button
+                className="language-option"
+                type="button"
+                aria-pressed={language === "id"}
+                aria-label={t.language.indonesian}
+                title={t.language.indonesian}
+                lang="id"
+                onClick={() => changeLanguage("id")}
+              >
+                ID
+              </button>
+            </div>
             <button
               className="command-trigger"
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-haspopup="dialog"
-              aria-label="Open command palette"
-              title="Open command palette (Ctrl/Cmd+K)"
+              aria-label={t.nav.openPaletteLabel}
+              title={t.nav.openPaletteTitle}
             >
               <span className="command-trigger-icon" aria-hidden="true">⌘</span>
-              <span className="command-trigger-label">Quick jump</span>
+              <span className="command-trigger-label">{t.nav.quickJump}</span>
               <kbd>Ctrl/⌘ K</kbd>
             </button>
             <button
               className="theme-toggle"
               type="button"
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={theme === "dark" ? t.nav.switchToLight : t.nav.switchToDark}
               aria-pressed={theme === "light"}
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? t.nav.switchToLight : t.nav.switchToDark}
               onClick={toggleTheme}
             >
               {theme === "dark" ? (
@@ -536,7 +611,7 @@ function App() {
             <button
               className="menu-toggle"
               type="button"
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={menuOpen}
               aria-controls="primary-menu"
               onClick={() => setMenuOpen((open) => !open)}
@@ -553,26 +628,23 @@ function App() {
           <div className="hero-orb hero-orb-two" />
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="availability"><span className="availability-dot" />Open to junior developer opportunities</div>
-              <p className="hero-intro">Hello, I'm</p>
-              <h1>Fatawa Imam<span>Al Muftin.</span></h1>
-              <p className="hero-role">Full Stack Developer <span>·</span> Backend Focus</p>
-              <p className="hero-description">
-                I build web applications with a focus on practical backend systems,
-                clear API design, and interfaces that are easy to use.
-              </p>
+              <div className="availability"><span className="availability-dot" />{t.hero.availability}</div>
+              <p className="hero-intro">{t.hero.intro}</p>
+              <h1>Fatawa Imam<span>{t.hero.nameSuffix}</span></h1>
+              <p className="hero-role">{t.hero.roleLead} <span>·</span> {t.hero.roleSecondary}</p>
+              <p className="hero-description">{t.hero.description}</p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
-                <a className="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+                <a className="button button-primary" href="#projects">{t.hero.exploreProjects} <span aria-hidden="true">↘</span></a>
+                <a className="button button-secondary" href="#contact">{t.hero.getInTouch} <span aria-hidden="true">↗</span></a>
               </div>
-              <div className="hero-quick-links" aria-label="Quick portfolio shortcuts">
+              <div className="hero-quick-links" aria-label={t.hero.quickLinksLabel}>
                 <button className="hero-quick-link" type="button" onClick={() => setCommandOpen(true)}>
                   <span className="hero-quick-link-icon" aria-hidden="true">⌘</span>
-                  <span><strong>Open command palette</strong><small>Jump to any section or toggle theme</small></span>
+                  <span><strong>{t.hero.paletteActionTitle}</strong><small>{t.hero.paletteActionSubtitle}</small></span>
                 </button>
                 <a className="hero-quick-link" href="#journey">
                   <span className="hero-quick-link-icon" aria-hidden="true">↘</span>
-                  <span><strong>Training &amp; education</strong><small>Bootcamp and degree timeline</small></span>
+                  <span><strong>{t.hero.journeyActionTitle}</strong><small>{t.hero.journeyActionSubtitle}</small></span>
                 </a>
               </div>
               <div className="hero-stack">
@@ -583,58 +655,52 @@ function App() {
             <div className="hero-portrait-wrap">
               <div className="portrait-glow" />
               <div className="portrait-card">
-                <div className="portrait-topline"><span>DEVELOPER PROFILE</span><span>01 / 01</span></div>
+                <div className="portrait-topline"><span>{t.hero.portraitTopline}</span><span>01 / 01</span></div>
                 <img
                   src={profileImage}
-                  alt="Portrait of Fatawa Imam Al Muftin"
+                  alt={t.hero.portraitAlt}
                   width="1090"
                   height="1443"
                   fetchPriority="high"
                   decoding="async"
                 />
                 <div className="portrait-caption">
-                  <div><span>Based in</span><strong>Jabodetabek, Indonesia</strong></div>
+                  <div><span>{t.hero.basedIn}</span><strong>{t.hero.location}</strong></div>
                   <div className="portrait-caption-mark" aria-hidden="true">✳</div>
                 </div>
               </div>
               <div className="floating-label">
                 <span className="floating-label-icon">{"</>"}</span>
-                <div><span>Currently focused on</span><strong>Backend engineering</strong></div>
+                <div><span>{t.hero.focusedOn}</span><strong>{t.hero.focusArea}</strong></div>
               </div>
             </div>
           </div>
-          <div className="hero-bottom container"><span>Scroll to explore</span><span className="scroll-line" /><span>01 — 05</span></div>
+          <div className="hero-bottom container"><span>{t.hero.scrollToExplore}</span><span className="scroll-line" /><span>01 — 05</span></div>
         </section>
 
         <section className="section container" id="about">
           <SectionHeading
             number="01"
-            eyebrow="A little about me"
-            title="Building with purpose."
-            description="A developer who enjoys understanding how things work behind the interface."
+            eyebrow={t.about.eyebrow}
+            title={t.about.title}
+            description={t.about.description}
           />
           <div className="about-grid">
             <div className="about-panel panel" data-reveal>
-              <p className="lead-copy">
-                I'm an Information Systems graduate who enjoys turning ideas into
-                useful web applications. My strongest interest is backend development:
-                building APIs, connecting databases, and implementing reliable application logic.
-              </p>
-              <p>
-                I work across Go, Node.js, and React, and enjoy bringing frontend and
-                backend pieces together. I learn by building projects, reviewing how
-                systems behave, and improving them one step at a time.
-              </p>
-              <p>
-                Alongside my hands-on stack, I'm independently studying TypeScript
-                and Python to keep expanding the tools I can use.
-              </p>
+              {t.about.paragraphs.map((paragraph, index) => (
+                <p className={index === 0 ? "lead-copy" : undefined} key={paragraph}>
+                  {paragraph}
+                </p>
+              ))}
             </div>
             <aside className="approach-panel panel" data-reveal>
-              <span className="panel-kicker">HOW I APPROACH WORK</span>
-              <div className="approach-item"><span>01</span><div><strong>Understand the problem</strong><p>Clarify the user flow and expected behavior before building.</p></div></div>
-              <div className="approach-item"><span>02</span><div><strong>Build reliable foundations</strong><p>Pay attention to API contracts, data, validation, and access control.</p></div></div>
-              <div className="approach-item"><span>03</span><div><strong>Keep improving</strong><p>Test, learn from feedback, and make focused improvements.</p></div></div>
+              <span className="panel-kicker">{t.about.approachKicker}</span>
+              {t.about.approach.map((item, index) => (
+                <div className="approach-item" key={item.title}>
+                  <span>0{index + 1}</span>
+                  <div><strong>{item.title}</strong><p>{item.description}</p></div>
+                </div>
+              ))}
             </aside>
           </div>
         </section>
@@ -643,31 +709,34 @@ function App() {
           <div className="container">
             <SectionHeading
               number="02"
-              eyebrow="Tools of the trade"
-              title="Skills & technologies."
-              description="Technologies I've used in projects, training, and ongoing practice."
+              eyebrow={t.skills.eyebrow}
+              title={t.skills.title}
+              description={t.skills.description}
             />
             <div className="skill-grid">
-              {skillGroups.map((group, index) => (
-                <article className="skill-card panel" data-reveal key={group.title}>
-                  <div className="skill-card-number">0{index + 1}</div>
-                  <h3>{group.title}</h3>
-                  <p>{group.description}</p>
-                  <div className="tag-list">{group.skills.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div>
-                </article>
-              ))}
+              {skillGroups.map((group, index) => {
+                const groupCopy = t.skills.groups[index];
+                return (
+                  <article className="skill-card panel" data-reveal key={group.key}>
+                    <div className="skill-card-number">0{index + 1}</div>
+                    <h3>{groupCopy.title}</h3>
+                    <p>{groupCopy.description}</p>
+                    <div className="tag-list">{group.skills.map((skill) => <span className="tag" key={skill}>{skill}</span>)}</div>
+                  </article>
+                );
+              })}
             </div>
             <div className="learning-panel panel" data-reveal>
               <div>
-                <span className="panel-kicker">SELF-DIRECTED LEARNING</span>
-                <h3>Currently expanding my toolkit.</h3>
-                <p>These are active learning areas, separate from my established project stack.</p>
+                <span className="panel-kicker">{t.skills.learningKicker}</span>
+                <h3>{t.skills.learningTitle}</h3>
+                <p>{t.skills.learningDescription}</p>
               </div>
               <div className="learning-list">
-                {learningSkills.map((skill) => (
-                  <div className="learning-item" key={skill.name}>
-                    <div className="learning-item-heading"><strong>{skill.name}</strong><span>{skill.level}</span></div>
-                    <p>{skill.detail}</p>
+                {learningSkills.map((skill, index) => (
+                  <div className="learning-item" key={skill}>
+                    <div className="learning-item-heading"><strong>{skill}</strong><span>{t.skills.learningLevel}</span></div>
+                    <p>{t.skills.learningItems[index].detail}</p>
                   </div>
                 ))}
               </div>
@@ -678,25 +747,25 @@ function App() {
         <section className="section container" id="projects">
           <SectionHeading
             number="03"
-            eyebrow="Selected work"
-            title="Projects I've worked on."
-            description="Explore projects by area or search for a technology to see where I've applied it."
+            eyebrow={t.projects.eyebrow}
+            title={t.projects.title}
+            description={t.projects.description}
           />
-          <div className="project-tools" aria-label="Project filters and search">
-            <div className="project-filter-list" role="group" aria-label="Filter projects by category">
+          <div className="project-tools" aria-label={t.projects.toolsLabel}>
+            <div className="project-filter-list" role="group" aria-label={t.projects.filtersLabel}>
               {projectFilters.map((filter) => {
-                const count = filter.value === "all"
+                const count = filter === "all"
                   ? projects.length
-                  : projects.filter((project) => project.filterCategory === filter.value).length;
+                  : projects.filter((project) => project.filterCategory === filter).length;
                 return (
                   <button
-                    className={"filter-chip" + (projectFilter === filter.value ? " is-active" : "")}
+                    className={"filter-chip" + (projectFilter === filter ? " is-active" : "")}
                     type="button"
-                    key={filter.value}
-                    aria-pressed={projectFilter === filter.value}
-                    onClick={() => setProjectFilter(filter.value)}
+                    key={filter}
+                    aria-pressed={projectFilter === filter}
+                    onClick={() => setProjectFilter(filter)}
                   >
-                    {filter.label}<span>{count}</span>
+                    {t.projects.filters[filter]}<span>{count}</span>
                   </button>
                 );
               })}
@@ -708,29 +777,35 @@ function App() {
                 type="search"
                 value={projectSearch}
                 onChange={(event) => setProjectSearch(event.target.value)}
-                placeholder="Search projects or tech..."
-                aria-label="Search projects by name, description, or technology"
+                placeholder={t.projects.searchPlaceholder}
+                aria-label={t.projects.searchLabel}
               />
               {projectSearch ? (
-                <button type="button" className="clear-search" onClick={() => setProjectSearch("")} aria-label="Clear project search">×</button>
+                <button type="button" className="clear-search" onClick={() => setProjectSearch("")} aria-label={t.projects.clearSearchLabel}>×</button>
               ) : null}
             </div>
           </div>
           <div className="project-results" aria-live="polite">
-            Showing <strong>{filteredProjects.length}</strong> of {projects.length} projects
+            {t.projects.resultsPrefix} <strong>{filteredProjects.length}</strong> {t.projects.resultsMiddle} {projects.length} {t.projects.resultsSuffix}
           </div>
           {filteredProjects.length > 0 ? (
             <div className="project-grid">
               {filteredProjects.map((project) => (
-                <ProjectCard project={project} key={project.title} onQuickView={setQuickViewProject} />
+                <ProjectCard
+                  project={project}
+                  content={getProjectCopy(t, project)}
+                  t={t}
+                  key={project.key}
+                  onQuickView={setQuickViewProject}
+                />
               ))}
             </div>
           ) : (
             <div className="project-empty panel">
               <span className="empty-mark" aria-hidden="true">⌕</span>
-              <h3>No matching projects</h3>
-              <p>Try another keyword or clear the selected filters.</p>
-              <button className="button button-secondary" type="button" onClick={() => { setProjectFilter("all"); setProjectSearch(""); }}>Show all projects</button>
+              <h3>{t.projects.emptyTitle}</h3>
+              <p>{t.projects.emptyDescription}</p>
+              <button className="button button-secondary" type="button" onClick={() => { setProjectFilter("all"); setProjectSearch(""); }}>{t.projects.showAll}</button>
             </div>
           )}
         </section>
@@ -739,40 +814,43 @@ function App() {
           <div className="container">
             <SectionHeading
               number="04"
-              eyebrow="Learning journey"
-              title="Training & education."
-              description="The learning experiences that shaped my development foundation."
+              eyebrow={t.journey.eyebrow}
+              title={t.journey.title}
+              description={t.journey.description}
             />
             <div className="journey-grid">
               <div className="timeline-panel panel" data-reveal>
                 <div className="timeline-entry">
-                  <span className="timeline-date">10 May – 2 November</span>
+                  <span className="timeline-date">{t.journey.bootcamp.date}</span>
                   <div>
-                    <h3>Full Stack Development Bootcamp</h3>
+                    <h3>{t.journey.bootcamp.title}</h3>
                     <p className="timeline-place">Koda Tech Academy</p>
-                    <p>
-                      Practical training across React, Redux Toolkit, Tailwind CSS,
-                      Go/Gin, PostgreSQL, Node.js/Express, REST API development,
-                      Docker, Linux/WSL, and SSH. I also used AI coding agents as development support while reviewing and validating the implementation.
-                    </p>
-                    <div className="tag-list"><span className="tag">Bootcamp</span><span className="tag">Project-based learning</span></div>
+                    <p>{t.journey.bootcamp.description}</p>
+                    <div className="tag-list">
+                      {t.journey.bootcamp.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+                    </div>
                   </div>
                 </div>
                 <div className="timeline-entry">
-                  <span className="timeline-date">Graduated 2025</span>
+                  <span className="timeline-date">{t.journey.degree.date}</span>
                   <div>
-                    <h3>Bachelor's Degree in Information Systems</h3>
+                    <h3>{t.journey.degree.title}</h3>
                     <p className="timeline-place">Universitas Batam</p>
-                    <p>Graduated in 2025 with a GPA of 3.46 / 4.00 and completed the program on time.</p>
-                    <div className="tag-list"><span className="tag">GPA 3.46 / 4.00</span><span className="tag">Graduated on time</span></div>
+                    <p>{t.journey.degree.description}</p>
+                    <div className="tag-list">
+                      {t.journey.degree.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+                    </div>
                   </div>
                 </div>
               </div>
               <aside className="credentials-panel panel" data-reveal>
-                <span className="panel-kicker">HOW I WORK</span>
-                <div className="credential-item"><span className="credential-mark">PS</span><div><strong>Problem solving</strong><p>Break requirements into smaller steps and investigate issues systematically.</p></div></div>
-                <div className="credential-item"><span className="credential-mark">AD</span><div><strong>Adaptability</strong><p>Learn and apply new tools as project needs evolve.</p></div></div>
-                <div className="credential-item"><span className="credential-mark">TM</span><div><strong>Team collaboration</strong><p>Contribute to shared project work and coordinate implementation.</p></div></div>
+                <span className="panel-kicker">{t.journey.workKicker}</span>
+                {t.journey.workItems.map((item) => (
+                  <div className="credential-item" key={item.mark}>
+                    <span className="credential-mark">{item.mark}</span>
+                    <div><strong>{item.title}</strong><p>{item.description}</p></div>
+                  </div>
+                ))}
               </aside>
             </div>
           </div>
@@ -782,25 +860,22 @@ function App() {
           <div className="container">
             <div className="contact-panel" data-reveal>
               <div className="contact-orb" />
-              <span className="panel-kicker">05 / CONTACT</span>
-              <h2>Let's build something <span>meaningful.</span></h2>
-              <p>
-                I'm open to junior backend and full-stack opportunities, collaboration,
-                and conversations about building useful products.
-              </p>
+              <span className="panel-kicker">{t.contact.kicker}</span>
+              <h2>{t.contact.titleLead} <span>{t.contact.titleAccent}</span></h2>
+              <p>{t.contact.description}</p>
               <div className="contact-actions">
-                <a className="button button-primary" href="mailto:fatawaimamalmuftin17@gmail.com?subject=Hello%20Fatawa">Email me <span aria-hidden="true">↗</span></a>
+                <a className="button button-primary" href="mailto:fatawaimamalmuftin17@gmail.com?subject=Hello%20Fatawa">{t.contact.emailMe} <span aria-hidden="true">↗</span></a>
                 <button className="button button-secondary copy-email-button" type="button" onClick={handleCopyEmail}>
-                  {emailCopied ? "Email copied! ✓" : "Copy email address"}
+                  {emailCopied ? t.contact.emailCopied : t.contact.copyEmail}
                 </button>
                 <a className="button button-secondary" href="https://github.com/fatawaimamalmuftin" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 <a className="button button-secondary" href="https://www.linkedin.com/in/fatawaimamalmuftin/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <footer className="site-footer">
-              <a className="brand brand-footer" href="#top" aria-label="Back to top">F<span>.</span></a>
-              <p>Designed and built by Fatawa Imam Al Muftin.</p>
-              <a href="#top">Back to top ↑</a>
+              <a className="brand brand-footer" href="#top" aria-label={t.contact.backToTop}>F<span>.</span></a>
+              <p>{t.contact.footerDesigned}</p>
+              <a href="#top">{t.contact.backToTop} ↑</a>
             </footer>
           </div>
         </section>
@@ -810,17 +885,21 @@ function App() {
         isOpen={commandOpen}
         onClose={() => setCommandOpen(false)}
         actions={commandActions}
+        copy={t.command}
       />
 
       <ProjectQuickView
         project={quickViewProject}
+        content={quickViewContent}
+        copy={t.quickView}
         onClose={() => setQuickViewProject(null)}
       />
 
       <button
         className={"back-to-top" + (showBackToTop ? " is-visible" : "")}
         type="button"
-        aria-label="Back to top"
+        aria-label={t.backToTop}
+        title={t.backToTop}
         aria-hidden={!showBackToTop}
         tabIndex={showBackToTop ? 0 : -1}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

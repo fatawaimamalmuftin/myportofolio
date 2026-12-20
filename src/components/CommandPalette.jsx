@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useDialogAccessibility } from "../hooks/useDialogAccessibility";
 
-function CommandPalette({ isOpen, onClose, actions }) {
+function CommandPalette({ isOpen, onClose, actions, copy }) {
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
 
@@ -31,21 +31,21 @@ function CommandPalette({ isOpen, onClose, actions }) {
       >
         <div className="command-header">
           <div>
-            <p className="command-kicker">Quick navigation</p>
-            <h2 id="command-palette-title">Jump anywhere</h2>
+            <p className="command-kicker">{copy.kicker}</p>
+            <h2 id="command-palette-title">{copy.title}</h2>
           </div>
           <button
             className="command-close"
             type="button"
             onClick={onClose}
-            aria-label="Close command palette"
+            aria-label={copy.closeLabel}
             ref={closeButtonRef}
           >
             ×
           </button>
         </div>
 
-        <div className="command-list" role="group" aria-label="Quick actions">
+        <div className="command-list" role="group" aria-label={copy.actionsLabel}>
           {actions.map((action) => (
             <button
               key={action.id}
@@ -62,9 +62,7 @@ function CommandPalette({ isOpen, onClose, actions }) {
           ))}
         </div>
 
-        <p className="command-hint">
-          Press <kbd>Esc</kbd> to close. Theme and project search are available here too.
-        </p>
+        <p className="command-hint">{copy.hint}</p>
       </div>
     </div>
   );

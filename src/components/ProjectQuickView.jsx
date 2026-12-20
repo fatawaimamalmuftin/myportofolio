@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useDialogAccessibility } from "../hooks/useDialogAccessibility";
 
-function ProjectQuickView({ project, onClose, titleId = "project-quickview-title" }) {
+function ProjectQuickView({ project, content, copy, onClose, titleId = "project-quickview-title" }) {
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
   const isOpen = Boolean(project);
@@ -13,7 +13,7 @@ function ProjectQuickView({ project, onClose, titleId = "project-quickview-title
     initialFocusRef: closeButtonRef,
   });
 
-  if (!project) return null;
+  if (!project || !content) return null;
 
   return (
     <div
@@ -27,21 +27,21 @@ function ProjectQuickView({ project, onClose, titleId = "project-quickview-title
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        aria-describedby={project.note ? `${titleId}-note` : undefined}
+        aria-describedby={content.note ? `${titleId}-note` : undefined}
         ref={dialogRef}
         tabIndex={-1}
       >
         <div className="quickview-header">
           <div>
-            <p className="quickview-meta">{project.number} · {project.category}</p>
+            <p className="quickview-meta">{project.number} · {content.category}</p>
             <h2 id={titleId}>{project.title}</h2>
-            <p className="quickview-status">{project.status}</p>
+            <p className="quickview-status">{content.status}</p>
           </div>
           <button
             className="quickview-close"
             type="button"
             onClick={onClose}
-            aria-label={`Close ${project.title} quick view`}
+            aria-label={copy.closeLabel.replace("{title}", project.title)}
             ref={closeButtonRef}
           >
             ×
@@ -60,20 +60,20 @@ function ProjectQuickView({ project, onClose, titleId = "project-quickview-title
           </div>
 
           <div className="quickview-body">
-            <section aria-label="Overview">
-              <h3>Overview</h3>
-              <p>{project.description}</p>
+            <section aria-label={copy.overview}>
+              <h3>{copy.overview}</h3>
+              <p>{content.description}</p>
             </section>
 
-            <section aria-label="Highlights">
-              <h3>Highlights</h3>
+            <section aria-label={copy.highlights}>
+              <h3>{copy.highlights}</h3>
               <ul>
-                {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                {content.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
               </ul>
             </section>
 
-            <section aria-label="Technologies">
-              <h3>Technologies</h3>
+            <section aria-label={copy.technologies}>
+              <h3>{copy.technologies}</h3>
               <div className="tag-list">
                 {project.technologies.map((technology) => <span className="tag" key={technology}>{technology}</span>)}
               </div>
@@ -81,14 +81,14 @@ function ProjectQuickView({ project, onClose, titleId = "project-quickview-title
           </div>
         </div>
 
-        {project.note ? (
-          <p className="project-note" id={`${titleId}-note`}>{project.note}</p>
+        {content.note ? (
+          <p className="project-note" id={`${titleId}-note`}>{content.note}</p>
         ) : null}
 
         <div className="quickview-footer">
-          {project.links.length > 0 ? (
+          {content.links.length > 0 ? (
             <div className="quickview-links">
-              {project.links.map((link) => (
+              {content.links.map((link) => (
                 <a
                   key={link.href}
                   className="button button-secondary"
@@ -101,9 +101,9 @@ function ProjectQuickView({ project, onClose, titleId = "project-quickview-title
               ))}
             </div>
           ) : (
-            <p className="quickview-no-links">No public link is currently available for this project.</p>
+            <p className="quickview-no-links">{copy.noLinks}</p>
           )}
-          <button className="button button-primary" type="button" onClick={onClose}>Back to projects</button>
+          <button className="button button-primary" type="button" onClick={onClose}>{copy.backToProjects}</button>
         </div>
       </div>
     </div>
